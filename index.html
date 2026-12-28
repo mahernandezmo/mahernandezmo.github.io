@@ -1,34 +1,35 @@
 <!DOCTYPE html>
-<html>
-
-<!-- Richard Davies, Data Science -->
-
-<!-- CODING LESSON NUMBER 1 -->
-<!-- Commenting your code is vital, vital, vital -->
-
-<!-- This is how you add comments to HTML -->
-
-<!-- You can also include
-multi - line comments
-if you find that useful -->
-
-<!-- To turn text into a comment, use the=is short-cut: CTRL & the "/" key (command + "/" on Mac)-->
-
-
-<!-- HOW HTML WORKS - THE BASICS -->
-<!-- HTML files have two fundamental parts. (1) The head, (2) The body -->
-
-<!-- The head contains things that you do not see on the page -->
-
+<html lang="en">
 <head>
-    <title>Page Title</title>
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name | Your Major</title>
 
-<!-- The body contains thigs you see -->
-<!-- Most elements both open and close, with the content in the middle -->
-<!-- Indenting is optional, but helps with readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
-    <h1>María Alejandra Hernández Montes</h1>
-    <p>My first paragraph.</p>
+  <main class="home">
+    <header class="intro">
+      <h1>Your Name</h1>
+      <p class="major">Systems Engineering Student</p>
+      <a class="github" href="https://github.com/your-username" target="_blank" rel="noopener">
+        github.com/your-username
+      </a>
+    </header>
+
+    <nav class="links" aria-label="Main sections">
+      <a class="box" href="portfolio.html">
+        <span class="box-title">Portfolio</span>
+        <span class="box-text">View my work</span>
+      </a>
+      <a class="box" href="project.html">
+        <span class="box-title">Project</span>
+        <span class="box-text">View my project</span>
+      </a>
+    </nav>
+  </main>
 </body>
 </html>
