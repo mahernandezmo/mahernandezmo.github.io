@@ -1,0 +1,134 @@
+:root {
+  --fondo: #4fd1c5;          /* aquamarine blue */
+  --tinta: #073b3a;          /* very dark teal for text */
+  --papel: #e8fffb;          /* light tone for the boxes */
+  --fuente: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  line-height: 1.5;
+}
+
+.inicio {
+  min-height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2.5rem, 8vw, 5rem);
+}
+
+/* ---------- Introduction ---------- */
+
+.presentacion h1 {
+  margin: 0;
+  font-size: clamp(3rem, 11vw, 7rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.carrera {
+  margin: 1rem 0 1.5rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 400;
+}
+
+.github {
+  display: inline-block;
+  padding-bottom: 0.1rem;
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid var(--tinta);
+}
+
+.github:hover {
+  background: var(--tinta);
+  color: var(--fondo);
+}
+
+/* ---------- Link boxes ---------- */
+
+.accesos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.recuadro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 11rem;
+  padding: 1.5rem;
+  background: var(--papel);
+  color: var(--tinta);
+  text-decoration: none;
+  border: 3px solid var(--tinta);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--tinta);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.recuadro:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--tinta);
+}
+
+.recuadro:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0 0 0 var(--tinta);
+}
+
+.recuadro-titulo {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.recuadro-texto {
+  font-size: 1rem;
+}
+
+/* ---------- Accessibility ---------- */
+
+a:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recuadro {
+    transition: none;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+  .accesos {
+    grid-template-columns: 1fr;
+  }
+
+  .recuadro {
+    min-height: 8rem;
+  }
+}
