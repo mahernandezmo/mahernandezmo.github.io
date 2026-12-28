@@ -1,5 +1,5 @@
 :root {
-  --background: #4fd1c5;     /* aquamarine blue */
+  --background: #a0ebee;     /* aquamarine blue */
   --ink: #073b3a;            /* very dark teal for text */
   --paper: #e8fffb;          /* light tone for the boxes */
   --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -40,7 +40,7 @@ body {
 .intro h1 {
   margin: 0;
   font-size: clamp(3rem, 11vw, 7rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.03em;
 }
