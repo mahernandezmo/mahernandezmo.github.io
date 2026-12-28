@@ -45,8 +45,8 @@ body {
 
 .intro h1 {
   margin: 0;
-  font-size: clamp(3rem, 11vw, 7rem);
-  font-weight: 800;
+  font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+  font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.03em;
 }
@@ -107,6 +107,7 @@ body {
 .box-title {
   font-size: clamp(1.6rem, 4vw, 2.2rem);
   font-weight: 800;
+  font-variation-settings: "opsz" 96; /* same letter shapes as the name */
 }
 
 .box-text {
