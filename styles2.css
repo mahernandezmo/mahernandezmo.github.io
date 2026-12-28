@@ -1,0 +1,138 @@
+:root {
+  --blue: #155799;           /* Cayman blue */
+  --green: #159957;          /* Cayman green */
+  --ink: #073b3a;            /* very dark teal for box text and borders */
+  --paper: #e8fffb;          /* light tone for the boxes */
+  --light: #ffffff;          /* text color on the gradient */
+  --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--green);
+  background-image: linear-gradient(120deg, var(--blue), var(--green));
+  background-attachment: fixed;
+  color: var(--light);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+.home {
+  min-height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2.5rem, 8vw, 5rem);
+}
+
+/* ---------- Introduction ---------- */
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(3rem, 11vw, 7rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.major {
+  margin: 1rem 0 1.5rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 400;
+}
+
+.github {
+  display: inline-block;
+  padding-bottom: 0.1rem;
+  color: var(--light);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid var(--light);
+}
+
+.github:hover {
+  background: var(--light);
+  color: var(--blue);
+}
+
+/* ---------- Link boxes ---------- */
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 11rem;
+  padding: 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.box:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.box:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.box-title {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.box-text {
+  font-size: 1rem;
+}
+
+/* ---------- Accessibility ---------- */
+
+a:focus-visible {
+  outline: 3px solid var(--light);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    transition: none;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+  .links {
+    grid-template-columns: 1fr;
+  }
+
+  .box {
+    min-height: 8rem;
+  }
+}
