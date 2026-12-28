@@ -3,21 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio | Your Name</title>
+  <!-- The head tag links to resources our page needs and defines information about it. Tags in the <head> aren't displayed on the page. -->
+
+  <!-- The title displayed in the browser tab, not on the page itself -->
+  <title>My Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="portfolio.css">
-</head>
 
-   <style>
-        /* CSS styles can be defined here, or in a separate CSS file */
-        #chartGrid {
-            display: flex;
-        }
-        
-    </style>
+  <!-- This is a link to a stylesheet which contains rules about how each element on the page should be defined -->
+  <link rel="stylesheet" type="text/css" href="portfolio.css">
+
+  <!-- This is a link to the vega-lite packages which we're using to make graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+
+  <style>
+    /* CSS styles can be defined here, or in a separate CSS file */
+    #chartGrid {
+      display: flex;
+    }
+  </style>
+</head>
   
 <body>
   <div class="page">
