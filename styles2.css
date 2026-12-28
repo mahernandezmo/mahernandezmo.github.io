@@ -4,7 +4,8 @@
   --ink: #073b3a;            /* very dark teal for box text and borders */
   --paper: #e8fffb;          /* light tone for the boxes */
   --light: #ffffff;          /* text color on the gradient */
-  --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-box: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;  /* boxes only */
   --size-title: clamp(1.5rem, 4.5vw, 2.5rem);  /* shared by the name and the box titles */
 }
 
@@ -27,7 +28,7 @@ body {
   color: var(--light);
   font-family: var(--font);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   line-height: 1.5;
 }
 
@@ -49,7 +50,7 @@ body {
   font-size: var(--size-title);
   font-weight: 700;
   line-height: 0.95;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
 }
 
 .major {
@@ -88,6 +89,8 @@ body {
   padding: 1.5rem;
   background: var(--paper);
   color: var(--ink);
+  font-family: var(--font-box);
+  letter-spacing: -0.01em;
   text-decoration: none;
   border: 3px solid var(--ink);
   border-radius: 6px;
