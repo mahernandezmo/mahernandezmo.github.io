@@ -282,3 +282,47 @@ figure.fluid .vega-embed {
     font-size: 1rem;
   }
 }
+
+/* ---------- Policy topic and chart comments (CC3) ---------- */
+
+.policy-topic {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--sky);
+  border-left: 6px solid var(--accent);
+  border-radius: 4px;
+}
+
+.policy-topic h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.policy-topic p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.policy-comment {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  background: var(--mint);
+  border-left: 6px solid #159957;   /* Cayman green */
+  border-radius: 4px;
+}
+
+.policy-comment h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.policy-comment p {
+  margin: 0;
+  font-size: 1.05rem;
+}
