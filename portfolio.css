@@ -4,7 +4,7 @@
   --ink: #0b3350;            /* dark blue for text and borders */
   --accent: #155799;         /* original Cayman blue, used for small details */
   --paper: #f7fcfa;          /* near-white for the cards */
-  --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
 }
 
 *,
@@ -54,6 +54,7 @@ body {
 }
 
 .header h1 {
+  font-family: var(--font);
   margin: 0;
   font-size: clamp(3rem, 11vw, 6rem);
   font-weight: 800;
@@ -145,4 +146,43 @@ a:focus-visible {
   .task {
     min-height: 8rem;
   }
+}
+
+/* ---------- Chart sections (CC1 to CC10) ---------- */
+
+.page section {
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.chart-description h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.chart-description p {
+  margin: 0 0 1rem;
+}
+
+/* Charts: never let a wide chart push the page sideways */
+figure {
+  margin: 1rem 0 0;
+  overflow-x: auto;
+}
+
+/* Hide placeholders that have no chart yet */
+figure:empty {
+  display: none;
+}
+
+.inline-link {
+  color: var(--accent);
+  font-weight: 700;
 }
