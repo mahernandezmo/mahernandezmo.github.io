@@ -195,35 +195,19 @@
   <script>
     // This is a comment in JavaScript - it's a different language to HTML and CSS
 
-    // Loads a spec and makes the chart fill the width of its box, so it fits next to another chart.
-    // Concatenated/faceted charts can't resize this way, so they are embedded as they are.
-    function embedResponsive(selector, specUrl) {
-      fetch(specUrl)
-        .then(response => response.json())
-        .then(spec => {
-          const complex = ['hconcat', 'vconcat', 'concat', 'facet', 'repeat'].some(key => key in spec);
-          if (!complex) {
-            spec.width = 'container';
-            spec.autosize = { type: 'fit', contains: 'padding' };
-          }
-          vegaEmbed(selector, spec);
-        })
-        .catch(() => vegaEmbed(selector, specUrl)); // if anything fails, fall back to the normal embed
-    }
-
     let figure_1_spec = "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/Unemp_level_over16.json"; // We're storing the URL of the graph we want to display in a variable
     // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
-    embedResponsive('#Location1', figure_1_spec);
+    vegaEmbed('#Location1', figure_1_spec);
 
     let figure_2_spec = "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/Food_gasemissions.json";
-    embedResponsive('#Location2', figure_2_spec);
+    vegaEmbed('#Location2', figure_2_spec);
 
     let figure_3_spec = "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json";
-    embedResponsive('#Location3', figure_3_spec);
+    vegaEmbed('#Location3', figure_3_spec);
 
     // CC2, Chart 2 goes in #Location12:
     // let figure_12_spec = "your_chart.json";
-    // embedResponsive('#Location12', figure_12_spec);
+    // vegaEmbed('#Location12', figure_12_spec);
 
     // Do you want to add more graphs?
     // Define a new spec variable, then call vegaEmbed with the matching unique id.
