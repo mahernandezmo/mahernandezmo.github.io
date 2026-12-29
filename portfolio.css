@@ -243,14 +243,6 @@ figure:empty {
   padding: 0 38px;
 }
 
-/* ---------- Charts that were redrawn to fit a narrow box ---------- */
-
-/* The chart now takes the full width of its box (Vega-Lite reads this width) */
-figure.fluid .vega-embed {
-  width: 100%;
-  margin-inline: 0;
-}
-
 /* ---------- Phones ---------- */
 
 @media (max-width: 600px) {
