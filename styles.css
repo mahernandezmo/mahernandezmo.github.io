@@ -1,0 +1,184 @@
+:root {
+  --blue: #155799;           /* Cayman blue */
+  --green: #159957;          /* Cayman green */
+  --text: #606c71;           /* Cayman body text */
+  --border: #dce6f0;         /* Cayman light border */
+  --surface: #f3f6fa;        /* Cayman light surface */
+  --light: #ffffff;
+  --font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-box: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;  /* boxes only */
+  --size-title: clamp(1.5rem, 4.5vw, 2.5rem);  /* shared by the name and the box titles */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--light);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.5;
+}
+
+/* ---------- Header (gradient banner) ---------- */
+
+.page-header {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--light);
+  background-color: var(--green);
+  background-image: linear-gradient(120deg, var(--blue), var(--green));
+}
+
+.project-name {
+  margin: 0.1em 0;
+  font-size: var(--size-title);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.project-tagline {
+  margin: 0 0 2rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 700;
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.3rem;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Main content (white area) ---------- */
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 9rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-box);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.box:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  box-shadow: 0 6px 16px rgba(21, 87, 153, 0.15);
+}
+
+.box-title {
+  color: var(--green);
+  font-size: var(--size-title);
+  font-weight: 700;
+}
+
+.box-text {
+  font-size: 1rem;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+.site-footer p {
+  margin: 0;
+  padding-top: 2rem;
+  color: #819198;
+  font-size: 1rem;
+  border-top: 1px solid #eff0f1;
+}
+
+/* ---------- Accessibility ---------- */
+
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.btn:focus-visible {
+  outline-color: var(--light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .btn {
+    transition: none;
+  }
+}
+
+/* ---------- Larger screens ---------- */
+
+@media (min-width: 64em) {
+  .page-header {
+    padding: 5rem 6rem;
+  }
+
+  .main-content {
+    padding: 2rem 6rem;
+  }
+
+  .site-footer {
+    padding: 0 6rem 2rem;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+  .links {
+    grid-template-columns: 1fr;
+  }
+
+  .box {
+    min-height: 7rem;
+  }
+}
