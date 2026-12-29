@@ -42,6 +42,8 @@
     <!-- IMPORTANT: every figure needs its own unique id (Location1, Location2, ...).
          Two elements with the same id means vegaEmbed only fills the first one. -->
 
+    <main class="sections">
+
     <section>
       <div class="chart-description">
         <h2>CC1. Hosting. Display charts in your own site.</h2>
@@ -74,19 +76,18 @@
           Create two visualisations of your own.
         </p>
       </div>
-      
- <!-- Two subsections side by side (they stack on small screens) -->
+
+      <!-- Two subsections side by side (they stack on small screens) -->
       <div class="chart-row">
 
         <div class="chart-card">
           <h3>Chart 1</h3> <!-- EDIT: give the chart a title -->
-          <!-- This element will contain our vega-lite chart -->
-          <figure id="Location3"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
+          <figure id="Location3"></figure>
         </div>
 
         <div class="chart-card">
           <h3>Chart 2</h3> <!-- EDIT: give the chart a title -->
-          <figure id="Location2"></figure>
+          <figure id="Location12"></figure> <!-- unique id: Location2 already belongs to CC1 -->
         </div>
 
       </div>
@@ -182,6 +183,8 @@
       <figure id="Location11"></figure>
     </section>
 
+    </main>
+
     <footer class="footer">
       <a class="back" href="index.html">&larr; Home</a>
     </footer>
@@ -216,7 +219,11 @@
     embedResponsive('#Location2', figure_2_spec);
 
     let figure_3_spec = "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json";
-    vegaEmbed('#Location3', figure_3_spec);
+    embedResponsive('#Location3', figure_3_spec);
+
+    // CC2, Chart 2 goes in #Location12:
+    // let figure_12_spec = "your_chart.json";
+    // embedResponsive('#Location12', figure_12_spec);
 
     // Do you want to add more graphs?
     // Define a new spec variable, then call vegaEmbed with the matching unique id.
