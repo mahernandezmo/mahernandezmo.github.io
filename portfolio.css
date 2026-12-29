@@ -223,3 +223,40 @@ figure:empty {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Equal sizes: every section and chart box matches the largest one ---------- */
+
+/* All sections live in one grid whose rows are all as tall as the tallest section */
+.sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.page .sections > section {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+}
+
+/* The chart row takes the space left in the section, and its boxes stretch to the tallest one */
+.chart-row {
+  flex: 1;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+/* Each box grows to fit its chart, then matches the largest box */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-card figure {
+  flex: 1;
+  display: flex;
+  align-items: center;       /* a smaller chart stays centred inside the box */
+  justify-content: center;
+}
