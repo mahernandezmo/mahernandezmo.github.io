@@ -1,188 +1,187 @@
-:root {
-  --sky: #dcecf8;            /* pale version of Cayman blue (#155799) */
-  --mint: #dbf3e6;           /* pale version of Cayman green (#159957) */
-  --ink: #0b3350;            /* dark blue for text and borders */
-  --accent: #155799;         /* original Cayman blue, used for small details */
-  --paper: #f7fcfa;          /* near-white for the cards */
-  --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The head tag links to resources our page needs and defines information about it. Tags in the <head> aren't displayed on the page. -->
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+  <!-- The title displayed in the browser tab, not on the page itself -->
+  <title>My Portfolio</title>
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--ink);
-  font-family: var(--font);
-  line-height: 1.5;
-  /* Light Cayman gradient: blue to green, fixed while scrolling */
-  background-color: var(--mint);
-  background-image: linear-gradient(120deg, var(--sky), var(--mint));
-  background-attachment: fixed;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700;800&display=swap" rel="stylesheet">
 
-.page {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: clamp(1.5rem, 5vw, 4rem);
-}
+  <!-- This is a link to a stylesheet which contains rules about how each element on the page should be defined -->
+  <link rel="stylesheet" type="text/css" href="portfolio.css">
 
-/* ---------- Back link ---------- */
+  <!-- This is a link to the vega-lite packages which we're using to make graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
 
-.back {
-  display: inline-block;
-  padding-bottom: 0.1rem;
-  color: var(--ink);
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 3px solid var(--ink);
-}
+  <style>
+    /* CSS styles can be defined here, or in a separate CSS file */
+    #chartGrid {
+      display: flex;
+    }
+  </style>
+</head>
 
-.back:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
+<body>
+  <div class="page">
 
-/* ---------- Header ---------- */
+    <!-- Back to the home page -->
+    <a class="back" href="index.html">&larr; Back to home</a>
 
-.header {
-  margin: clamp(2rem, 6vw, 4rem) 0 clamp(2rem, 6vw, 3.5rem);
-}
+    <header class="header">
+      <h1>Portfolio</h1>
+      <p>Ten tasks, one section each. Scroll to see what I built.</p>
+    </header>
 
-.header h1 {
-  font-family: var(--font);
-  margin: 0;
-  font-size: clamp(3rem, 11vw, 6rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
+    <!-- IMPORTANT: every figure needs its own unique id (Location1, Location2, ...).
+         Two elements with the same id means vegaEmbed only fills the first one. -->
 
-.header p {
-  margin: 1rem 0 0;
-  max-width: 36rem;
-  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
-}
+    <section>
+      <div class="chart-description">
+        <h2>CC1. Hosting. Display charts in your own site.</h2>
+        <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
+          Add two charts using the vegaEmbed function.
+        </p>
+      </div>
 
-/* ---------- Task cards ---------- */
+      <!-- This element will contain our vega-lite chart -->
+      <figure id="Location1"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
+      <figure id="Location2"></figure>
+    </section>
 
-.tasks {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-}
+    <section>
+      <div class="chart-description">
+        <h2>CC2. Building. Create your own visualisations</h2>
+        <p>
+          Create two visualisations of your own.
+        </p>
+      </div>
 
-.task {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-height: 11rem;
-  padding: 1.5rem;
-  background: var(--paper);
-  color: var(--ink);
-  text-decoration: none;
-  border: 3px solid var(--ink);
-  border-radius: 6px;
-  box-shadow: 6px 6px 0 var(--ink);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
+      <figure id="Location3"></figure>
+    </section>
 
-.task:hover {
-  transform: translate(3px, 3px);
-  box-shadow: 3px 3px 0 var(--ink);
-}
+    <section>
+      <div class="chart-description">
+        <h2>CC3. Policy debate. Use a visualisation in policy commentary</h2>
+        <p>
+          Produce two charts that support or refute a topic of policy debate.
+        </p>
+      </div>
 
-.task:active {
-  transform: translate(6px, 6px);
-  box-shadow: 0 0 0 var(--ink);
-}
+      <figure id="Location4"></figure>
+    </section>
 
-.task-number {
-  color: var(--accent);
-  font-weight: 700;
-}
+    <section>
+      <div class="chart-description">
+        <h2>CC4. Replication. Re-create, then improve, someone else’s chart.</h2>
+        <p>
+          Find a chart that a policy organisation, a journalist, think tank, television channel or company has used. Your challenge this week is to replicate it (first chart) and then improve it (second chart).
+        </p>
+      </div>
 
-.task-title {
-  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
+      <figure id="Location5"></figure>
+    </section>
 
-.task-text {
-  font-size: 1rem;
-}
+    <section>
+      <div class="chart-description">
+        <h2>CC5. Accessing data: (1) API, (2) Scraper</h2>
+        <p>
+          This has two tasks
+        </p>
+      </div>
 
-/* ---------- Footer ---------- */
+      <figure id="Location6"></figure>
+    </section>
 
-.footer {
-  margin-top: clamp(2.5rem, 7vw, 4rem);
-}
+    <section>
+      <div class="chart-description">
+        <h2>CC6. Loops. Build a UK devolution dashboard</h2>
+        <p>
+          Make a separate page on your site, called “DevolutionDashboard.html”
+        </p>
+        <!-- Link to the separate dashboard page -->
+        <p><a class="inline-link" href="DevolutionDashboard.html">Open the dashboard &rarr;</a></p>
+      </div>
 
-/* ---------- Accessibility ---------- */
+      <figure id="Location7"></figure>
+    </section>
 
-a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-}
+    <section>
+      <div class="chart-description">
+        <h2>CC7. Maps. Base maps and choropleths</h2>
+        <p>
+          Produce two maps and embed them in your portfolio page.
+        </p>
+      </div>
 
-@media (prefers-reduced-motion: reduce) {
-  .task {
-    transition: none;
-  }
-}
+      <figure id="Location8"></figure>
+    </section>
 
-/* ---------- Mobile ---------- */
+    <section>
+      <div class="chart-description">
+        <h2>CC8. Big Data. Extracting a story from millions of prices.</h2>
+        <p>
+          Produce two charts using a UK prices dataset provided in class. Explain, in no more than 50 words, what you have done.
+        </p>
+      </div>
 
-@media (max-width: 600px) {
-  .tasks {
-    grid-template-columns: 1fr;
-  }
+      <figure id="Location9"></figure>
+    </section>
 
-  .task {
-    min-height: 8rem;
-  }
-}
+    <section>
+      <div class="chart-description">
+        <h2>CC9. Two interactive charts.</h2>
+        <p>
+          Produce two charts that include interactivity
+        </p>
+      </div>
 
-/* ---------- Chart sections (CC1 to CC10) ---------- */
+      <figure id="Location10"></figure>
+    </section>
 
-.page section {
-  margin-top: 2rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  background: var(--paper);
-  border: 3px solid var(--ink);
-  border-radius: 6px;
-  box-shadow: 6px 6px 0 var(--ink);
-}
+    <section>
+      <div class="chart-description">
+        <h2>CC10. Advanced Analysis and Machine Learning (ML)</h2>
+        <p>
+          Advanced analytic chart and machine learning tasks
+        </p>
+      </div>
 
-.chart-description h2 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(1.3rem, 3vw, 1.7rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
+      <figure id="Location11"></figure>
+    </section>
 
-.chart-description p {
-  margin: 0 0 1rem;
-}
+    <footer class="footer">
+      <a class="back" href="index.html">&larr; Back to home</a>
+    </footer>
 
-/* Charts: never let a wide chart push the page sideways */
-figure {
-  margin: 1rem 0 0;
-  overflow-x: auto;
-}
+  </div>
 
-/* Hide placeholders that have no chart yet */
-figure:empty {
-  display: none;
-}
+  <!-- This is a script, it's a way to run JavaScript code on the page -->
+  <script>
+    // This is a comment in JavaScript - it's a different language to HTML and CSS
 
-.inline-link {
-  color: var(--accent);
-  font-weight: 700;
-}
+    let figure_1_spec = "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/Unemp_level_over16.json"; // We're storing the URL of the graph we want to display in a variable
+    // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
+    vegaEmbed('#Location1', figure_1_spec);
+
+    let figure_2_spec = "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/Food_gasemissions.json";
+    vegaEmbed('#Location2', figure_2_spec);
+
+    let figure_3_spec = "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json";
+    vegaEmbed('#Location3', figure_3_spec);
+
+    // Do you want to add more graphs?
+    // Define a new spec variable, then call vegaEmbed with the matching unique id.
+    // e.g.
+    // let figure_4_spec = "chart4.json";
+    // vegaEmbed('#Location4', figure_4_spec);
+  </script>
+
+</body>
+</html>
