@@ -1,0 +1,352 @@
+:root {
+  --sky: #dcecf8;            /* pale version of Cayman blue (#155799) */
+  --mint: #dbf3e6;           /* pale version of Cayman green (#159957) */
+  --ink: #0b3350;            /* dark blue for text */
+  --accent: #155799;         /* original Cayman blue */
+  --green: #159957;          /* original Cayman green */
+  --link: #1e6bb8;           /* Cayman link blue */
+  --line: #d5e3ee;           /* thin soft borders */
+  --paper: #f7fcfa;          /* near-white for the cards */
+  --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+  /* Light Cayman gradient: blue to green, fixed while scrolling */
+  background-color: var(--mint);
+  background-image: linear-gradient(120deg, var(--sky), var(--mint));
+  background-attachment: fixed;
+}
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+/* ---------- Header band (Cayman style): full-width gradient with a white title ---------- */
+
+.page-header {
+  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1.5rem, 5vw, 4rem) clamp(2.5rem, 7vw, 4.5rem);
+  color: #fff;
+  text-align: center;
+  background-color: var(--green);
+  background-image: linear-gradient(120deg, var(--accent), var(--green));
+}
+
+.page-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.page-header h1 {
+  margin: clamp(1.5rem, 5vw, 3rem) 0 0;
+  font-family: var(--font);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.page-header p {
+  max-width: 36rem;
+  margin: 1rem auto 0;
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ---------- Back link ---------- */
+
+.back {
+  display: inline-block;
+  padding-bottom: 0.1rem;
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+}
+
+.back:hover {
+  color: var(--accent);
+  border-bottom-color: var(--green);
+}
+
+/* The link inside the gradient band is white; the page-header is centered, so pin the link to the left */
+.page-header .back {
+  display: table;               /* shrink to its text and sit on its own line */
+  margin-right: auto;
+  color: #fff;
+}
+
+.page-header .back:hover {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Task cards (not used on this page, kept for reuse) ---------- */
+
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.task {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 11rem;
+  padding: 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 10px rgba(21, 87, 153, 0.08);
+  transition: box-shadow 0.15s ease;
+}
+
+.task:hover {
+  box-shadow: 0 4px 16px rgba(21, 87, 153, 0.16);
+}
+
+.task-number {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.task-title {
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.task-text {
+  font-size: 1rem;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: clamp(2.5rem, 7vw, 4rem);
+}
+
+/* ---------- Accessibility ---------- */
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.page-header a:focus-visible {
+  outline-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task {
+    transition: none;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+  .tasks {
+    grid-template-columns: 1fr;
+  }
+
+  .task {
+    min-height: 8rem;
+  }
+}
+
+/* ---------- Chart sections (CC1 to CC10): thin border, soft corners, almost no shadow ---------- */
+
+.page section {
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 10px rgba(21, 87, 153, 0.08);
+}
+
+/* Section titles in Cayman green */
+.chart-description h2 {
+  margin: 0 0 0.5rem;
+  color: var(--green);
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.chart-description p {
+  margin: 0 0 1rem;
+}
+
+/* Charts: never let a wide chart push the page sideways */
+figure {
+  margin: 1rem 0 0;
+  overflow-x: auto;
+}
+
+/* Hide placeholders that have no chart yet */
+figure:empty {
+  display: none;
+}
+
+/* Links in Cayman blue */
+.inline-link {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.inline-link:hover {
+  color: var(--accent);
+}
+
+/* ---------- Sections: same width, height depends on the content ---------- */
+
+.sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* every section is exactly as wide as the page */
+  gap: 2rem;
+  margin-top: 0;
+}
+
+.page .sections > section {
+  margin-top: 0;
+}
+
+/* ---------- Chart boxes: each chart keeps its own size, the box adapts to it ---------- */
+
+.chart-row {
+  display: grid;
+  /* Two equal columns when there is room, one per row when there is not */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.chart-card {
+  min-width: 0;
+  padding: 0.75rem 1rem 1rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+
+.chart-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.chart-card figure {
+  margin: 0;
+  overflow-x: auto;      /* a very wide chart scrolls inside its box instead of being cut off */
+}
+
+/* Center the chart horizontally. Auto side margins center it when it is narrower than the box,
+   and do nothing when it is wider (so it scrolls instead of being cut off on the left). */
+.chart-card .vega-embed {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+/* Vega reserves 38px on the right for its "..." actions menu, which pushes the chart off-center.
+   Reserve the same space on the left so the chart itself is truly centered. */
+.chart-card .vega-embed.has-actions {
+  padding: 0 38px;
+}
+
+/* Charts that were redrawn to fit a narrow box take the full width of the box */
+figure.fluid .vega-embed {
+  width: 100%;
+  margin-inline: 0;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 1rem;
+  }
+
+  .page section {
+    padding: 1rem;
+  }
+
+  .sections {
+    gap: 1.25rem;
+  }
+
+  .chart-row {
+    gap: 1rem;
+  }
+
+  .chart-card {
+    padding: 0.6rem 0.6rem 0.75rem;
+  }
+
+  .chart-card h3 {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Policy topic and comment (CC3) ---------- */
+
+.policy-topic {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--sky);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.4rem;
+}
+
+.policy-topic h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.policy-topic p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.policy-comment {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  background: var(--mint);
+  border-left: 4px solid var(--green);   /* Cayman green */
+  border-radius: 0.4rem;
+}
+
+.policy-comment h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.policy-comment p {
+  margin: 0;
+  font-size: 1.05rem;
+}
