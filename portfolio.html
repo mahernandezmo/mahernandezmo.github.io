@@ -291,6 +291,58 @@
     // e.g.
     // let figure_4_spec = "chart4.json";
     // vegaEmbed('#Location4', figure_4_spec);
+
+    // ----- Shrink charts to fit their box on phones (the chart JSON is NOT changed) -----
+    // The chart is drawn at its normal size and then scaled down visually with CSS,
+    // so its axes, sort order and layout stay exactly as defined in the JSON file.
+    const PHONE_MAX_WIDTH = 800;   // apply on screens up to this width (px)
+    const MIN_SCALE = 0.45;        // never shrink below this; smaller than that, the chart scrolls instead
+
+    function fitChartsToBoxes() {
+      document.querySelectorAll('figure').forEach(figure => {
+        const embed = figure.querySelector('.vega-embed');
+        if (!embed) return;
+
+        // start from the normal size
+        embed.style.transform = '';
+        embed.style.width = '';
+        figure.style.height = '';
+        figure.style.overflow = '';
+
+        if (window.innerWidth > PHONE_MAX_WIDTH) return;
+
+        const naturalWidth = embed.scrollWidth;
+        const boxWidth = figure.clientWidth;
+        if (naturalWidth <= boxWidth) return;          // already fits
+
+        const scale = boxWidth / naturalWidth;
+        if (scale < MIN_SCALE) return;                 // too small to read: leave it to scroll
+
+        embed.style.width = naturalWidth + 'px';
+        embed.style.transformOrigin = 'top left';
+        embed.style.transform = 'scale(' + scale + ')';
+        figure.style.height = (embed.offsetHeight * scale) + 'px';   // the box shrinks with the chart
+        figure.style.overflow = 'hidden';
+      });
+    }
+
+    // Run it whenever a chart is drawn or changes size, and when the screen changes
+    let fitFrame;
+    function scheduleFit() {
+      cancelAnimationFrame(fitFrame);
+      fitFrame = requestAnimationFrame(fitChartsToBoxes);
+    }
+
+    const chartObserver = new MutationObserver(scheduleFit);
+    document.querySelectorAll('figure').forEach(figure => {
+      chartObserver.observe(figure, {
+        childList: true, subtree: true,
+        attributes: true, attributeFilter: ['width', 'height', 'viewBox']
+      });
+    });
+    window.addEventListener('resize', scheduleFit);
+    window.addEventListener('orientationchange', scheduleFit);
+    window.addEventListener('load', scheduleFit);
   </script>
 
 </body>
