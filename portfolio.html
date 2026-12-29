@@ -259,22 +259,71 @@
   <!-- This is a script, it's a way to run JavaScript code on the page -->
   <script>
     // This is a comment in JavaScript - it's a different language to HTML and CSS
-    // The chart JSON files are never edited. showChart() makes each chart as wide as its box,
-    // so it fits both on a phone and on a desktop (see "Make every chart fit the width of its box" at the bottom of this script).
+
+    // ----- Responsive charts -----
+    // On a phone a chart that is 400px wide does not fit in its box. This function loads the chart spec,
+    // and when the box is narrower than the chart it redraws the chart at the width of the box
+    // (a real redraw, not a zoom, so hovering and tapping still work correctly).
+    // Charts with hconcat / vconcat / concat / facet / repeat can't be resized this way,
+    // so they keep their size and scroll sideways inside their box.
+    const responsiveCharts = [];
+
+    function embedResponsive(selector, specUrl) {
+      const entry = { selector: selector, specUrl: specUrl, spec: null };
+      responsiveCharts.push(entry);
+      fetch(specUrl)
+        .then(response => response.json())
+        .then(spec => { entry.spec = spec; drawChart(entry); })
+        .catch(() => vegaEmbed(selector, specUrl)); // if anything fails, use the normal embed
+    }
+
+    function drawChart(entry) {
+      const figure = document.querySelector(entry.selector);
+      if (!figure || !entry.spec) return;
+
+      const spec = JSON.parse(JSON.stringify(entry.spec));   // work on a copy
+      const isPhone = window.innerWidth < 600;
+      const simple = !['hconcat', 'vconcat', 'concat', 'facet', 'repeat'].some(key => key in spec);
+      const naturalWidth = typeof spec.width === 'number' ? spec.width : 0;
+
+      // Resize only when the box is narrower than the chart (about 110px extra for axes and legend)
+      const fluid = simple && naturalWidth > 0 && figure.clientWidth < naturalWidth + 110;
+      figure.classList.toggle('fluid', fluid);
+
+      if (fluid) {
+        spec.width = 'container';
+        spec.autosize = { type: 'fit', contains: 'padding', resize: true };
+      }
+      // The "..." menu takes space, so it is hidden on phones
+      vegaEmbed(entry.selector, spec, { actions: !isPhone });
+    }
+
+    // Redraw when the screen width changes (rotating the phone, resizing the window)
+    let lastWidth = window.innerWidth;
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (window.innerWidth !== lastWidth) {   // ignore height-only changes (phone address bar)
+          lastWidth = window.innerWidth;
+          responsiveCharts.forEach(drawChart);
+        }
+      }, 250);
+    });
 
     let figure_1_spec = "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/Unemp_level_over16.json"; // We're storing the URL of the graph we want to display in a variable
     // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
-    showChart('#Location1', figure_1_spec);
+    embedResponsive('#Location1', figure_1_spec);
 
     let figure_2_spec = "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/Food_gasemissions.json";
-    showChart('#Location2', figure_2_spec);
+    embedResponsive('#Location2', figure_2_spec);
 
     let figure_3_spec = "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json";
-    showChart('#Location3', figure_3_spec);
+    embedResponsive('#Location3', figure_3_spec);
 
     // CC2, Chart 2 goes in #Location12:
     // let figure_12_spec = "your_chart.json";
-    // showChart('#Location12', figure_12_spec);
+    // embedResponsive('#Location12', figure_12_spec);
 
     // Second charts of CC3, CC4, CC7, CC8 and CC9, plus the first ones when you have them:
     // CC3 -> #Location4 and #Location13
@@ -284,106 +333,14 @@
     // CC9 -> #Location10 and #Location17
     // e.g.
     // let figure_4_spec = "chart4.json";
-    // showChart('#Location4', figure_4_spec);
+    // embedResponsive('#Location4', figure_4_spec);
 
     // Do you want to add more graphs?
-    // Define a new spec variable, then call showChart with the matching unique id.
+    // Define a new spec variable, then call embedResponsive with the matching unique id.
     // e.g.
     // let figure_4_spec = "chart4.json";
-    // showChart('#Location4', figure_4_spec);
+    // embedResponsive('#Location4', figure_4_spec);
 
-    // ----- Make every chart fit the width of its box (the chart JSON files are NOT changed) -----
-    // Each chart is redrawn so its total width matches its box: narrower when the box is small
-    // (phones, small windows) and wider when the box has room. This uses Vega's own view.width(),
-    // so the text keeps its size and the axes keep the definition from the JSON file.
-    // If something is still too wide (a long legend or title), it is shrunk visually with CSS.
-    const MIN_PLOT_WIDTH = 120;    // the plot area is never made narrower than this (px)
-    const MAX_PLOT_WIDTH = 900;    // ...nor wider than this (px)
-    const MIN_SCALE = 0.45;        // the CSS shrink never goes below this; smaller than that, the chart scrolls
-
-    const drawnCharts = [];        // every chart drawn with showChart()
-    let fitQueue = Promise.resolve();
-
-    // Use this instead of vegaEmbed: it embeds the chart exactly the same way and remembers it for resizing
-    function showChart(selector, spec) {
-      return vegaEmbed(selector, spec).then(result => {
-        const original = result.view.width();
-        const chart = {
-          selector: selector,
-          view: result.view,
-          originalWidth: typeof original === 'number' ? original : null,
-          lastBoxWidth: 0
-        };
-        drawnCharts.push(chart);
-
-        // Refit whenever the width of the box changes (window resized, phone rotated, layout shifts)
-        const figure = document.querySelector(selector);
-        if (figure && 'ResizeObserver' in window) {
-          new ResizeObserver(() => {
-            if (figure.clientWidth !== chart.lastBoxWidth) scheduleFit();
-          }).observe(figure);
-        }
-        scheduleFit();
-        return result;
-      });
-    }
-
-    async function fitChart(chart) {
-      const figure = document.querySelector(chart.selector);
-      const embed = figure && figure.querySelector('.vega-embed');
-      if (!embed) return;
-
-      // Start from the chart's own size
-      embed.style.transform = '';
-      embed.style.width = '';
-      figure.style.height = '';
-      figure.style.overflow = '';
-      if (chart.originalWidth !== null) {
-        await chart.view.width(chart.originalWidth).runAsync();
-      }
-
-      const boxWidth = figure.clientWidth;
-      chart.lastBoxWidth = boxWidth;
-
-      // Step 1: change the plot width so the whole chart is as wide as its box
-      if (chart.originalWidth !== null && boxWidth > 0) {
-        const difference = boxWidth - embed.scrollWidth;     // negative: too wide, positive: room to spare
-        if (Math.abs(difference) > 1) {
-          const newWidth = Math.min(MAX_PLOT_WIDTH, Math.max(MIN_PLOT_WIDTH, chart.originalWidth + difference));
-          await chart.view.width(newWidth).runAsync();
-        }
-      }
-
-      // Step 2: whatever still sticks out (legend, title) is shrunk visually
-      const naturalWidth = embed.scrollWidth;
-      if (naturalWidth <= boxWidth) return;
-      const scale = boxWidth / naturalWidth;
-      if (scale < MIN_SCALE) return;                         // too small to read: leave it to scroll
-
-      embed.style.width = naturalWidth + 'px';
-      embed.style.transformOrigin = 'top left';
-      embed.style.transform = 'scale(' + scale + ')';
-      figure.style.height = (embed.offsetHeight * scale) + 'px';   // the box shrinks with the chart
-      figure.style.overflow = 'hidden';
-    }
-
-    // One chart at a time, so quick resizes don't overlap
-    function scheduleFit() {
-      fitQueue = fitQueue.then(async () => {
-        for (const chart of drawnCharts) {
-          try { await fitChart(chart); } catch (error) { console.error(error); }
-        }
-      });
-    }
-
-    let resizeTimer;
-    function onScreenChange() {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(scheduleFit, 200);
-    }
-    window.addEventListener('resize', onScreenChange);
-    window.addEventListener('orientationchange', onScreenChange);
-    window.addEventListener('load', onScreenChange);
   </script>
 
 </body>
