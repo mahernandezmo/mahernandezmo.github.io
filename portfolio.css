@@ -26,7 +26,7 @@ body {
 }
 
 .page {
-  max-width: 960px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: clamp(1.5rem, 5vw, 4rem);
 }
@@ -187,18 +187,32 @@ figure:empty {
   font-weight: 700;
 }
 
-/* ---------- Two charts side by side (CC1) ---------- */
+/* ---------- Sections: same width, height depends on the content ---------- */
+
+.sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* every section is exactly as wide as the page */
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.page .sections > section {
+  margin-top: 0;
+}
+
+/* ---------- Chart boxes: each chart keeps its own size, the box adapts to it ---------- */
 
 .chart-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); /* minmax(0, ...) lets charts shrink instead of overflowing */
+  /* Two equal columns when there is room, one per row when there is not */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
   gap: 1.5rem;
   margin-top: 1rem;
 }
 
 .chart-card {
   min-width: 0;
-  padding: 1rem;
+  padding: 0.75rem 1rem 1rem;
   background: #fff;
   border: 2px solid var(--ink);
   border-radius: 6px;
@@ -212,51 +226,6 @@ figure:empty {
 
 .chart-card figure {
   margin: 0;
-}
-
-.chart-card .vega-embed {
-  width: 100%;
-}
-
-@media (max-width: 800px) {
-  .chart-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ---------- Equal sizes: every section and chart box matches the largest one ---------- */
-
-/* All sections live in one grid whose rows are all as tall as the tallest section */
-.sections {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: 1fr;
-  gap: 2rem;
-  margin-top: 2rem;
-}
-
-.page .sections > section {
-  display: flex;
-  flex-direction: column;
-  margin-top: 0;
-}
-
-/* The chart row takes the space left in the section, and its boxes stretch to the tallest one */
-.chart-row {
-  flex: 1;
-  grid-auto-rows: 1fr;
-  align-items: stretch;
-}
-
-/* Each box grows to fit its chart, then matches the largest box */
-.chart-card {
-  display: flex;
-  flex-direction: column;
-}
-
-.chart-card figure {
-  flex: 1;
-  display: flex;
-  align-items: center;       /* a smaller chart stays centred inside the box */
-  justify-content: center;
+  overflow-x: auto;      /* a very wide chart scrolls inside its box instead of being cut off */
+  text-align: center;    /* a smaller chart is centred in its box */
 }
