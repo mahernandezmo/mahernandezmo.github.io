@@ -227,5 +227,18 @@ figure:empty {
 .chart-card figure {
   margin: 0;
   overflow-x: auto;      /* a very wide chart scrolls inside its box instead of being cut off */
-  text-align: center;    /* a smaller chart is centred in its box */
+}
+
+/* Center the chart horizontally. Auto side margins center it when it is narrower than the box,
+   and do nothing when it is wider (so it scrolls instead of being cut off on the left). */
+.chart-card .vega-embed {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+/* Vega reserves 38px on the right for its "..." actions menu, which pushes the chart off-center.
+   Reserve the same space on the left so the chart itself is truly centered. */
+.chart-card .vega-embed.has-actions {
+  padding: 0 38px;
 }
