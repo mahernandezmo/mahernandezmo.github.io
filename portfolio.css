@@ -186,3 +186,40 @@ figure:empty {
   color: var(--accent);
   font-weight: 700;
 }
+
+/* ---------- Two charts side by side (CC1) ---------- */
+
+.chart-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* minmax(0, ...) lets charts shrink instead of overflowing */
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.chart-card {
+  min-width: 0;
+  padding: 1rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.chart-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.chart-card figure {
+  margin: 0;
+}
+
+.chart-card .vega-embed {
+  width: 100%;
+}
+
+@media (max-width: 800px) {
+  .chart-row {
+    grid-template-columns: 1fr;
+  }
+}
