@@ -259,8 +259,8 @@
   <!-- This is a script, it's a way to run JavaScript code on the page -->
   <script>
     // This is a comment in JavaScript - it's a different language to HTML and CSS
-    // The chart JSON files are never edited. On a phone, showChart() makes each chart narrower
-    // so it fits its box (see "Make charts fit their box" at the bottom of this script).
+    // The chart JSON files are never edited. showChart() makes each chart as wide as its box,
+    // so it fits both on a phone and on a desktop (see "Make every chart fit the width of its box" at the bottom of this script).
 
     let figure_1_spec = "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/Unemp_level_over16.json"; // We're storing the URL of the graph we want to display in a variable
     // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
@@ -292,13 +292,14 @@
     // let figure_4_spec = "chart4.json";
     // showChart('#Location4', figure_4_spec);
 
-    // ----- Make charts fit their box on phones (the chart JSON files are NOT changed) -----
-    // Step 1: the chart is redrawn with a narrower plot area, using Vega's own view.width(),
-    //         so it really changes size while the text keeps its size and the axes keep their definition.
-    // Step 2: if something is still too wide (a long legend or title), it is shrunk visually with CSS.
-    const PHONE_MAX_WIDTH = 800;   // apply on screens up to this width (px)
+    // ----- Make every chart fit the width of its box (the chart JSON files are NOT changed) -----
+    // Each chart is redrawn so its total width matches its box: narrower when the box is small
+    // (phones, small windows) and wider when the box has room. This uses Vega's own view.width(),
+    // so the text keeps its size and the axes keep the definition from the JSON file.
+    // If something is still too wide (a long legend or title), it is shrunk visually with CSS.
     const MIN_PLOT_WIDTH = 120;    // the plot area is never made narrower than this (px)
-    const MIN_SCALE = 0.45;        // step 2 never shrinks below this; smaller than that, the chart scrolls
+    const MAX_PLOT_WIDTH = 900;    // ...nor wider than this (px)
+    const MIN_SCALE = 0.45;        // the CSS shrink never goes below this; smaller than that, the chart scrolls
 
     const drawnCharts = [];        // every chart drawn with showChart()
     let fitQueue = Promise.resolve();
@@ -307,11 +308,21 @@
     function showChart(selector, spec) {
       return vegaEmbed(selector, spec).then(result => {
         const original = result.view.width();
-        drawnCharts.push({
+        const chart = {
           selector: selector,
           view: result.view,
-          originalWidth: typeof original === 'number' ? original : null
-        });
+          originalWidth: typeof original === 'number' ? original : null,
+          lastBoxWidth: 0
+        };
+        drawnCharts.push(chart);
+
+        // Refit whenever the width of the box changes (window resized, phone rotated, layout shifts)
+        const figure = document.querySelector(selector);
+        if (figure && 'ResizeObserver' in window) {
+          new ResizeObserver(() => {
+            if (figure.clientWidth !== chart.lastBoxWidth) scheduleFit();
+          }).observe(figure);
+        }
         scheduleFit();
         return result;
       });
@@ -322,7 +333,7 @@
       const embed = figure && figure.querySelector('.vega-embed');
       if (!embed) return;
 
-      // start from the normal size
+      // Start from the chart's own size
       embed.style.transform = '';
       embed.style.width = '';
       figure.style.height = '';
@@ -330,23 +341,24 @@
       if (chart.originalWidth !== null) {
         await chart.view.width(chart.originalWidth).runAsync();
       }
-      if (window.innerWidth > PHONE_MAX_WIDTH) return;
 
-      // Step 1: narrow the plot area by exactly the amount the chart sticks out of its box
-      if (chart.originalWidth !== null) {
-        const overflow = embed.scrollWidth - figure.clientWidth;
-        if (overflow > 0) {
-          const newWidth = Math.max(MIN_PLOT_WIDTH, chart.originalWidth - overflow);
+      const boxWidth = figure.clientWidth;
+      chart.lastBoxWidth = boxWidth;
+
+      // Step 1: change the plot width so the whole chart is as wide as its box
+      if (chart.originalWidth !== null && boxWidth > 0) {
+        const difference = boxWidth - embed.scrollWidth;     // negative: too wide, positive: room to spare
+        if (Math.abs(difference) > 1) {
+          const newWidth = Math.min(MAX_PLOT_WIDTH, Math.max(MIN_PLOT_WIDTH, chart.originalWidth + difference));
           await chart.view.width(newWidth).runAsync();
         }
       }
 
-      // Step 2: whatever still does not fit (legend, title) is shrunk visually
+      // Step 2: whatever still sticks out (legend, title) is shrunk visually
       const naturalWidth = embed.scrollWidth;
-      const boxWidth = figure.clientWidth;
       if (naturalWidth <= boxWidth) return;
       const scale = boxWidth / naturalWidth;
-      if (scale < MIN_SCALE) return;                  // too small to read: leave it to scroll
+      if (scale < MIN_SCALE) return;                         // too small to read: leave it to scroll
 
       embed.style.width = naturalWidth + 'px';
       embed.style.transformOrigin = 'top left';
