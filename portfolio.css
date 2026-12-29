@@ -65,23 +65,6 @@ body {
   color: rgba(255, 255, 255, 0.92);
 }
 
-/* Cayman-style button in the header band */
-.btn {
-  display: inline-block;
-  margin-top: 1.5rem;
-  padding: 0.6rem 1.1rem;
-  color: rgba(255, 255, 255, 0.95);
-  font-weight: 700;
-  text-decoration: none;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 0.3rem;
-}
-
-.btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
 /* ---------- Back link ---------- */
 
 .back {
@@ -98,16 +81,27 @@ body {
   border-bottom-color: var(--green);
 }
 
-/* The link inside the gradient band is white; the page-header is centered, so pin the link to the left */
-.page-header .back {
-  display: table;               /* shrink to its text and sit on its own line */
-  margin-right: auto;
-  color: #fff;
+/* ---------- Top navigation inside the header band ---------- */
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-.page-header .back:hover {
+.top-nav a {
+  padding-bottom: 0.1rem;
   color: #fff;
-  border-bottom-color: rgba(255, 255, 255, 0.6);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.top-nav a:hover {
+  border-bottom-color: #fff;
 }
 
 /* ---------- Task cards (not used on this page, kept for reuse) ---------- */
