@@ -101,7 +101,20 @@
         </p>
       </div>
 
-      <figure id="Location4"></figure>
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 1</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location4"></figure>
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 2</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location13"></figure>
+        </div>
+
+      </div>
     </section>
 
     <section>
@@ -112,7 +125,20 @@
         </p>
       </div>
 
-      <figure id="Location5"></figure>
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 1</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location5"></figure>
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 2</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location14"></figure>
+        </div>
+
+      </div>
     </section>
 
     <section>
@@ -147,7 +173,20 @@
         </p>
       </div>
 
-      <figure id="Location8"></figure>
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 1</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location8"></figure>
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 2</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location15"></figure>
+        </div>
+
+      </div>
     </section>
 
     <section>
@@ -158,7 +197,20 @@
         </p>
       </div>
 
-      <figure id="Location9"></figure>
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 1</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location9"></figure>
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 2</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location16"></figure>
+        </div>
+
+      </div>
     </section>
 
     <section>
@@ -169,7 +221,20 @@
         </p>
       </div>
 
-      <figure id="Location10"></figure>
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 1</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location10"></figure>
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 2</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location17"></figure>
+        </div>
+
+      </div>
     </section>
 
     <section>
@@ -208,6 +273,16 @@
     // CC2, Chart 2 goes in #Location12:
     // let figure_12_spec = "your_chart.json";
     // vegaEmbed('#Location12', figure_12_spec);
+
+    // Second charts of CC3, CC4, CC7, CC8 and CC9, plus the first ones when you have them:
+    // CC3 -> #Location4 and #Location13
+    // CC4 -> #Location5 and #Location14
+    // CC7 -> #Location8 and #Location15
+    // CC8 -> #Location9 and #Location16
+    // CC9 -> #Location10 and #Location17
+    // e.g.
+    // let figure_4_spec = "chart4.json";
+    // vegaEmbed('#Location4', figure_4_spec);
 
     // Do you want to add more graphs?
     // Define a new spec variable, then call vegaEmbed with the matching unique id.
