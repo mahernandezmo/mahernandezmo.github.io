@@ -242,3 +242,45 @@ figure:empty {
 .chart-card .vega-embed.has-actions {
   padding: 0 38px;
 }
+
+/* ---------- Charts that were redrawn to fit a narrow box ---------- */
+
+/* The chart now takes the full width of its box (Vega-Lite reads this width) */
+figure.fluid .vega-embed {
+  width: 100%;
+  margin-inline: 0;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+  .page {
+    padding: 1rem;
+  }
+
+  .header {
+    margin: 1.5rem 0 1.5rem;
+  }
+
+  .page section {
+    padding: 1rem;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+
+  .sections {
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .chart-row {
+    gap: 1rem;
+  }
+
+  .chart-card {
+    padding: 0.6rem 0.6rem 0.75rem;
+  }
+
+  .chart-card h3 {
+    font-size: 1rem;
+  }
+}
