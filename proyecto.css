@@ -1,0 +1,190 @@
+:root {
+  --sky: #dcecf8;            /* versión pálida del azul de Cayman (#155799) */
+  --mint: #dbf3e6;           /* versión pálida del verde de Cayman (#159957) */
+  --ink: #0b3350;            /* azul oscuro para el texto */
+  --accent: #155799;         /* azul original de Cayman */
+  --green: #159957;          /* verde original de Cayman */
+  --link: #1e6bb8;           /* azul de enlaces */
+  --line: #b9d3e4;           /* líneas finas */
+  --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  /* Degradado claro de Cayman, fijo al hacer scroll */
+  background-color: var(--mint);
+  background-image: linear-gradient(120deg, var(--sky), var(--mint));
+  background-attachment: fixed;
+}
+
+/* ---------- Banda superior (estilo Cayman) ---------- */
+
+.page-header {
+  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1.5rem, 5vw, 4rem) clamp(2.5rem, 7vw, 4.5rem);
+  color: #fff;
+  text-align: center;
+  background-color: var(--green);
+  background-image: linear-gradient(120deg, var(--accent), var(--green));
+}
+
+.page-header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.page-header h1 {
+  margin: clamp(1.5rem, 5vw, 3rem) 0 0;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.page-header p {
+  max-width: 36rem;
+  margin: 1rem auto 0;
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- Enlace para volver ---------- */
+
+.back {
+  display: inline-block;
+  float: left;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid #fff;
+}
+
+.back:hover {
+  background: #fff;
+  color: var(--accent);
+}
+
+.page-header-inner::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* ---------- Contenido: secciones sobre el fondo, sin cajas ---------- */
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 2rem);
+}
+
+section + section {
+  margin-top: clamp(2.5rem, 7vw, 4rem);
+}
+
+h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.4rem;
+  color: var(--accent);
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  border-bottom: 2px solid var(--line);
+}
+
+p {
+  margin: 0 0 1.1rem;
+}
+
+a {
+  color: var(--link);
+  font-weight: 700;
+}
+
+a:hover {
+  color: var(--green);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.back:focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- Código ---------- */
+
+code {
+  padding: 0.1em 0.35em;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9em;
+  background: rgba(21, 87, 153, 0.1);
+  border-radius: 4px;
+}
+
+pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  color: #f3f9f6;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  background: #0b3350;
+  border-radius: 6px;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}
+
+/* ---------- Imágenes ---------- */
+
+figure {
+  margin: 1.5rem 0;
+}
+
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+/* ---------- Pie de página ---------- */
+
+.page-footer {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 2rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.back-footer {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 3px solid var(--ink);
+}
+
+.back-footer:hover {
+  background: var(--ink);
+  color: #fff;
+}
