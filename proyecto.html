@@ -131,7 +131,18 @@ function example() {
       fetch(specUrl)
         .then(response => response.json())
         .then(spec => { entry.spec = spec; drawChart(entry); })
-        .catch(() => vegaEmbed(selector, specUrl)); // if anything fails, use the normal embed
+        .catch(error => showChartError(selector, specUrl, error));
+    }
+
+    // If the chart cannot be drawn, say why on the page (and in the browser console)
+    function showChartError(selector, specUrl, error) {
+      console.error('Chart error:', error);
+      const box = document.querySelector(selector);
+      if (!box) return;
+      box.innerHTML = '<p><strong>The chart could not be loaded.</strong> ' +
+        'Check that <code>' + specUrl + '</code> is in the same folder as this page ' +
+        'and that the page is opened from a server, not by double-clicking the file. ' +
+        'Details: ' + error + '</p>';
     }
 
     function drawChart(entry) {
@@ -152,7 +163,12 @@ function example() {
         spec.autosize = { type: 'fit', contains: 'padding', resize: true };
       }
       // The "..." menu takes space, so it is hidden on phones
-      vegaEmbed(entry.selector, spec, { actions: !isPhone });
+      if (typeof vegaEmbed === 'undefined') {
+        showChartError(entry.selector, entry.specUrl, 'the Vega libraries did not load (check your internet connection)');
+        return;
+      }
+      vegaEmbed(entry.selector, spec, { actions: !isPhone })
+        .catch(error => showChartError(entry.selector, entry.specUrl, error));
     }
 
     // Redraw when the screen width changes (rotating the phone, resizing the window)
