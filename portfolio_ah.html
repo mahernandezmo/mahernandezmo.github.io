@@ -169,7 +169,52 @@
         </p>
       </div>
 
-      <figure id="Location6"></figure>
+      <!-- The two tasks are stacked (full width) because they include text below the chart -->
+      <div class="task-stack">
+
+        <!-- ===== API task (1 point) ===== -->
+        <div class="chart-card">
+          <h3>API task</h3>
+
+          <!-- Chart with a live link to an API: put its spec in #Location6 (see the script at the bottom) -->
+          <figure id="Location6"></figure>
+
+          <!-- Functional description of the API, below the chart. EDIT each <dd> -->
+          <dl class="api-details">
+            <dt>Base URL</dt>
+            <dd><code>https://...</code></dd>
+
+            <dt>Elements needed to call the data</dt>
+            <dd>Write the parameters the API needs (for example: series id, API key, dates, file type).</dd>
+
+            <dt>Data returned</dt>
+            <dd>Write what comes back: is it JSON? Is it in clean (tidy) format? What does each field mean?</dd>
+
+            <dt>Full final URL used in the chart</dt>
+            <dd><code>https://...</code></dd>
+          </dl>
+        </div>
+
+        <!-- ===== Scraper task (1 point) ===== -->
+        <div class="chart-card">
+          <h3>Scraper task</h3>
+
+          <!-- 1. Link to the Google Colab notebook (make sure it is publicly accessible!). EDIT the href -->
+          <p class="notebook-link">
+            <a class="inline-link" href="https://colab.research.google.com/">Open the Google Colab notebook &rarr;</a>
+          </p>
+
+          <!-- 2. Chart built with the scraped data: put its spec in #Location18 -->
+          <figure id="Location18"></figure>
+
+          <!-- 3. COMMENT (max 25 words): the data source, challenges, etc. EDIT the text inside the <p> -->
+          <div class="policy-comment">
+            <h3>Comment</h3>
+            <p>Comment.</p>
+          </div>
+        </div>
+
+      </div>
     </section>
 
     <section>
@@ -347,6 +392,7 @@
     // Second charts of CC3, CC4, CC7, CC8 and CC9, plus the first ones when you have them:
     // CC3 -> #Location12 and #Location13
     // CC4 -> #Location5 and #Location14
+    // CC5 -> #Location6 (API chart) and #Location18 (scraper chart)
     // CC7 -> #Location8 and #Location15
     // CC8 -> #Location9 and #Location16
     // CC9 -> #Location10 and #Location17
