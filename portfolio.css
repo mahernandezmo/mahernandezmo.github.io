@@ -361,3 +361,44 @@ figure.fluid .vega-embed {
   margin: 0;
   font-size: 1.05rem;
 }
+
+/* ---------- CC5: API and scraper tasks ---------- */
+
+/* Tasks with text below the chart are stacked, each one as wide as the section */
+.task-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.api-details {
+  margin: 1rem 0 0;
+}
+
+.api-details dt {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.api-details dd {
+  margin: 0.2rem 0 0;
+}
+
+/* URLs: wrap instead of pushing the page sideways */
+.api-details code {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  background: var(--sky);
+  border-radius: 0.3rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.notebook-link {
+  margin: 0 0 0.5rem;
+}
