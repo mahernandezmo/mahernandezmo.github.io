@@ -1,0 +1,39 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": "Gini Index in Colombia (1999 onwards)",
+  "width": 600,
+  "height": 350,
+  "data": {
+    "url": "https://api.worldbank.org/v2/country/COL/indicator/SI.POV.GINI?format=json&per_page=100",
+    "format": {
+      "type": "json",
+      "property": "1",
+      "parse": {"date": "date:'%Y'"}
+    }
+  },
+  "transform": [
+    {"filter": "year(datum.date) >= 1999"}
+  ],
+  "mark": {
+    "type": "line",
+    "interpolate": "monotone",
+    "color": "steelblue",
+    "point": {"color": "steelblue"},
+    "tooltip": true,
+    "invalid": "break-paths-show-domains"
+  },
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "timeUnit": "year",
+      "title": null
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "scale": {"zero": false},
+      "title": null
+    }
+  }
+}
