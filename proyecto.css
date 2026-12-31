@@ -188,3 +188,26 @@ figcaption {
   background: var(--ink);
   color: #fff;
 }
+
+/* ---------- Charts (Vega-Lite) ---------- */
+
+figure.chart {
+  margin: 1.75rem 0;
+}
+
+#Location1 {
+  max-width: 100%;
+  overflow-x: auto;          /* wide charts scroll sideways instead of breaking the page */
+}
+
+#Location1.fluid {
+  overflow-x: visible;       /* resized charts already fit their box */
+}
+
+#Location1 .vega-embed {
+  max-width: 100%;
+}
+
+#Location1 .vega-embed.has-actions {
+  padding-right: 0;
+}
