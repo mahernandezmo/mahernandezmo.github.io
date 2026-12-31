@@ -83,10 +83,16 @@ function example() {
       <p>
         Show how the project ended up: what it does, what you achieved, and, if you can, a concrete number or example.
       </p>
+
+      <!-- The chart is drawn inside #Location1 by the script at the bottom of the page -->
+      <figure class="chart">
+        <div id="Location1"></div>
+        <figcaption>Gini by column. Write here what the reader should notice in this chart.</figcaption>
+      </figure>
+
       <p>
         <a href="#">View the repository</a> or <a href="#">see the live project</a>.
       </p>
-      <figure id="Location1"></figure>
     </section>
 
     <section id="learnings">
@@ -96,7 +102,18 @@ function example() {
       </p>
     </section>
 
-     <!-- This is a script, it's a way to run JavaScript code on the page -->
+  </main>
+
+  <footer class="page-footer">
+    <a class="back-footer" href="index.html">&larr; Back to home</a>
+  </footer>
+
+  <!-- Libraries that draw the chart (Vega, Vega-Lite, Vega-Embed) -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script>
+
+  <!-- This is a script, it's a way to run JavaScript code on the page -->
   <script>
     // This is a comment in JavaScript - it's a different language to HTML and CSS
 
@@ -153,12 +170,7 @@ function example() {
 
     let figure_1_spec = "gini_col.json";
     embedResponsive('#Location1', figure_1_spec);
-
-  </main>
-
-  <footer class="page-footer">
-    <a class="back-footer" href="index.html">&larr; Back to home</a>
-  </footer>
+  </script>
 
 </body>
 </html>
