@@ -1,0 +1,59 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Female life expectancy at birth by local authority in Wales, 2021-2023.",
+  "background": "white",
+  "title": {
+    "text": "Female life expectancy at birth in Wales, 2021–2023",
+    "subtitle": "Source: Office for National Statistics; boundaries: ONS",
+    "anchor": "start",
+    "color": "#2b2f33",
+    "subtitleColor": "#5b6470"
+  },
+  "width": 300,
+  "height": 350,
+  "projection": {"type": "mercator"},
+  "config": {
+    "view": {"stroke": null},
+    "legend": {"labelColor": "#2b2f33", "titleColor": "#2b2f33"}
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/LAD_WLS_2026_05.json",
+        "format": {"type": "topojson", "feature": "geog"}
+      },
+      "mark": {"type": "geoshape", "fill": "#eceff1", "stroke": "white", "strokeWidth": 0.8}
+    },
+    {
+      "data": {
+        "url": "portfolio_charts/LAD_WLS_2026_05.json",
+        "format": {"type": "topojson", "feature": "geog"}
+      },
+      "transform": [
+        {
+          "lookup": "properties.id",
+          "from": {
+            "data": {
+              "url": "portfolio_charts/life_expectancy_wales_female.csv"
+            },
+            "key": "geo_id",
+            "fields": ["value"]
+          }
+        }
+      ],
+      "mark": {"type": "geoshape", "stroke": "white", "strokeWidth": 0.8},
+      "encoding": {
+        "color": {
+          "field": "value",
+          "type": "quantitative",
+          "scale": {"scheme": "viridis", "reverse": true},
+          "legend": {"title": "Years", "format": ".1f"}
+        },
+        "tooltip": [
+          {"field": "properties.name", "title": "Local authority"},
+          {"field": "value", "title": "Life expectancy (years)", "format": ".1f"}
+        ]
+      }
+    }
+  ]
+}
