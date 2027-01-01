@@ -4,7 +4,7 @@
   "width": 500,
   "height": 350,
   "data": {
-    "url": "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/top10_colombian_departments.csv",
+    "url": "top10_colombian_departments.csv",
     "format": {"type": "csv"}
   },
   "view": {"stroke": null},
