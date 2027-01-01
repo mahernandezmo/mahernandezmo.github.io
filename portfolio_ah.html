@@ -51,7 +51,7 @@
     <!-- IMPORTANT: every figure needs its own unique id (Location1, Location2, ...).
          Two elements with the same id means vegaEmbed only fills the first one.
          The ids go in order through the page: CC1 = 1-2, CC2 = 3-4, CC3 = 5-6, CC4 = 7-8, CC5 = 9-10,
-         CC6 = 11, CC7 = 12-13, CC8 = 14-15, CC9 = 16-17, CC10 = 18. -->
+         CC6 = no chart (link to the dashboard), CC7 = 11-12, CC8 = 14-15, CC9 = 16-17, CC10 = 18. -->
 
     <main class="sections">
 
@@ -167,6 +167,7 @@
     <section>
       <div class="chart-description">
         <h2>CC5. Accessing data </h2>
+
       </div>
 
       <!-- The two tasks are stacked (full width) because they include text below the chart -->
@@ -270,7 +271,6 @@
         <p><a class="inline-link" href="DevolutionDashboard.html">Uk Devolution Dashboard - Female unemployment rate &rarr;</a></p>
       </div>
 
-  
     </section>
 
     <section>
@@ -281,17 +281,16 @@
         </p>
       </div>
 
-      <!-- Two subsections side by side (they stack on small screens) -->
-       
+      <!-- The two maps are stacked, one above the other (full width) -->
       <div class="task-stack">
 
         <div class="chart-card">
-          <h3>Chart 7.1. Coordinates map </h3>
+          <h3>Chart 7.1. Coordinates map </h3> <!-- EDIT: give the chart a title -->
           <figure id="Location11"></figure>
         </div>
 
         <div class="chart-card">
-          <h3>Chart 7.2. Choropleth </h3>
+          <h3>Chart 7.2. Choropleth </h3> <!-- EDIT: give the chart a title -->
           <figure id="Location12"></figure>
         </div>
 
@@ -375,10 +374,13 @@
     // (a real redraw, not a zoom, so hovering and tapping still work correctly).
     // Charts with hconcat / vconcat / concat / facet / repeat can't be resized this way,
     // so they keep their size and scroll sideways inside their box.
+    //
+    // Option { onlyShrink: true }: use it for charts whose legend sits in a fixed position (like the map).
+    // Those charts keep their own size and are only redrawn when the box is narrower than the chart.
     const responsiveCharts = [];
 
-    function embedResponsive(selector, specUrl) {
-      const entry = { selector: selector, specUrl: specUrl, spec: null };
+    function embedResponsive(selector, specUrl, options = {}) {
+      const entry = { selector: selector, specUrl: specUrl, spec: null, options: options };
       responsiveCharts.push(entry);
       fetch(specUrl)
         .then(response => response.json())
@@ -395,8 +397,22 @@
       const simple = !['hconcat', 'vconcat', 'concat', 'facet', 'repeat'].some(key => key in spec);
       const naturalWidth = typeof spec.width === 'number' ? spec.width : 0;
 
-      // Resize only when the box is narrower than the chart (about 110px extra for axes and legend)
-      const fluid = simple && naturalWidth > 0 && figure.clientWidth < naturalWidth + 110;
+      let fluid;
+      if (entry.options.onlyShrink) {
+        // Measure the real box: an empty figure is hidden by CSS (width 0), so show it while measuring
+        figure.style.display = 'block';
+        const boxWidth = figure.clientWidth;
+        figure.style.display = '';
+
+        // Count the padding the chart reserves (for example, space for a legend on the right)
+        const pad = spec.padding;
+        const specPadding = typeof pad === 'number' ? pad * 2 : (pad ? (pad.left || 0) + (pad.right || 0) : 0);
+
+        fluid = simple && naturalWidth > 0 && boxWidth < naturalWidth + specPadding + 110;
+      } else {
+        // Resize only when the box is narrower than the chart (about 110px extra for axes and legend)
+        fluid = simple && naturalWidth > 0 && figure.clientWidth < naturalWidth + 110;
+      }
       figure.classList.toggle('fluid', fluid);
 
       if (fluid) {
@@ -438,16 +454,16 @@
 
     let figure_10_spec = "colombia_population.json";
     embedResponsive('#Location10', figure_10_spec);
-    
+
+    // The map has its legend in a fixed position on the right, so it only shrinks when the box is narrower than it
     let figure_11_spec = "portfolio_charts/Wales_hospitals_map.json";
-    embedResponsive('#Location11', figure_11_spec);
+    embedResponsive('#Location11', figure_11_spec, { onlyShrink: true });
 
     // Charts still to add. Each id appears only once on the page:
     // CC3  -> #Location5 and #Location6
     // CC4  -> #Location7 and #Location8
     // CC5  -> #Location9 (API chart, done) and #Location10 (scraper chart, done)
-    // CC6  -> #Location11
-    // CC7  -> #Location12 and #Location13
+    // CC7  -> #Location11 (done) and #Location12
     // CC8  -> #Location14 and #Location15
     // CC9  -> #Location16 and #Location17
     // CC10 -> #Location18
