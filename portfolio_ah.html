@@ -203,26 +203,31 @@
                     <tr>
                       <td data-label="Element"><code>/country/{codes}</code></td>
                       <td data-label="In this API"><code>/country/COL;ARG</code></td>
-                      <td data-label="Description">One or more country codes (ISO 3-letter or 2-letter), separated by semicolons. <code>all</code> returns every country, and aggregates such as WLD (World) or LCN (Latin America &amp; Caribbean) also work.</td>
+                      <td data-label="Description">One or more country codes, separated by semicolons. In this case I used ISO 3-letter codes, but ISO 2-letter codes also work.  <code>all</code> returns every country, and aggregates such as WLD (World) or LCN (Latin America &amp; Caribbean) also work.</td>
                     </tr>
                     <tr>
                       <td data-label="Element"><code>/indicator/{code}</code></td>
                       <td data-label="In this API"><code>/indicator/NV.AGR.TOTL.ZS</code></td>
-                      <td data-label="Description">The indicator (series) code. NV.AGR.TOTL.ZS is Agriculture, forestry, and fishing, value added (% of GDP) from World Development Indicators.</td>
+                      <td data-label="Description">The indicator code. NV.AGR.TOTL.ZS is Agriculture, forestry, and fishing, value added (% of GDP) from World Development Indicators.</td>
                     </tr>
                     <tr>
                       <td data-label="Element"><code>format</code></td>
                       <td data-label="In this API"><code>format=json</code></td>
-                      <td data-label="Description">Output format. If omitted, the API returns XML.</td>
+                      <td data-label="Description">Output format. If omitted, the API returns XML. In this case, I specified JSON as the output format.</td>
                     </tr>
                     <tr>
                       <td data-label="Element"><code>per_page</code></td>
                       <td data-label="In this API"><code>per_page=1000</code></td>
-                      <td data-label="Description">Number of records returned per page. The default is small (50), so it needs to be raised to get the full series in a single call.</td>
+                      <td data-label="Description">Number of records returned per page. The default is 50, so it needs to be raised to get the full series in a single call.</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
+
+              <!-- Paragraph -->
+              <p>
+                In this example, I requested the full historical series by omitting the <code>date</code> parameter. However, the data can be filtered by year or year range by appending <code>&amp;date=</code> to the URL (for example, <code>&amp;date=2000:2020</code>). Other parameters can also be added with <code>&amp;</code> to return only the most recent values (<code>mrv=10</code>) or the most recent non-empty values (<code>mrnev=10</code>).
+              </p>
             </dd>
 
             <dt>Data returned</dt>
