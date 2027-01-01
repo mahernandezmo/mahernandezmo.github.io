@@ -15,7 +15,7 @@ header a {
   color: #9fd3ff;
 }
 
-/* Cuadrícula 3x2 (6 gráficos) */
+/* 3x2 grid (6 charts) */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -23,7 +23,7 @@ header a {
   padding: 20px 30px;
 }
 
-/* Para una cuadrícula 2x3, cambia a: repeat(2, 1fr) */
+/* For a 2x3 grid, change to: repeat(2, 1fr) */
 
 .card {
   background: #fff;
@@ -37,9 +37,25 @@ header a {
   font-size: 1rem;
 }
 
-/* Tablet y móvil: una sola columna */
+/* Tablet and mobile: single column */
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Notes and data source section */
+.notes {
+  background: #fff;
+  margin: 0 30px 30px;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.notes h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
 }
