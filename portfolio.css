@@ -1,496 +1,454 @@
-:root {
-  --sky: #dcecf8;            /* pale version of Cayman blue (#155799) */
-  --mint: #dbf3e6;           /* pale version of Cayman green (#159957) */
-  --ink: #0b3350;            /* dark blue for text */
-  --accent: #155799;         /* original Cayman blue */
-  --green: #159957;          /* original Cayman green */
-  --link: #1e6bb8;           /* Cayman link blue */
-  --line: #d5e3ee;           /* thin soft borders */
-  --paper: #f7fcfa;          /* near-white for the cards */
-  --font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--ink);
-  font-family: var(--font);
-  line-height: 1.5;
-  /* Light Cayman gradient: blue to green, fixed while scrolling */
-  background-color: var(--mint);
-  background-image: linear-gradient(120deg, var(--sky), var(--mint));
-  background-attachment: fixed;
-}
-
-.page {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: clamp(1.5rem, 5vw, 4rem);
-}
-
-/* ---------- Header band (Cayman style): full-width gradient with a white title ---------- */
-
-.page-header {
-  padding: clamp(1.25rem, 4vw, 2.5rem) clamp(1.5rem, 5vw, 4rem) clamp(2.5rem, 7vw, 4.5rem);
-  color: #fff;
-  text-align: center;
-  background-color: var(--green);
-  background-image: linear-gradient(120deg, var(--accent), var(--green));
-}
-
-.page-header-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-}
-
-.page-header h1 {
-  margin: clamp(1.5rem, 5vw, 3rem) 0 0;
-  font-family: var(--font);
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.page-header p {
-  max-width: 48rem;
-  margin: 1rem auto 0;
-  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-  color: rgba(255, 255, 255, 0.92);
-}
-
-/* ---------- Back link ---------- */
-
-.back {
-  display: inline-block;
-  padding-bottom: 0.1rem;
-  color: var(--link);
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 2px solid currentColor;
-}
-
-.back:hover {
-  color: var(--accent);
-  border-bottom-color: var(--green);
-}
-
-/* ---------- Top navigation inside the header band ---------- */
-
-.top-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.top-nav a {
-  padding-bottom: 0.1rem;
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-}
-
-.top-nav a:hover {
-  border-bottom-color: #fff;
-}
-
-/* ---------- Task cards (not used on this page, kept for reuse) ---------- */
-
-.tasks {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-}
-
-.task {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-height: 11rem;
-  padding: 1.5rem;
-  background: var(--paper);
-  color: var(--ink);
-  text-decoration: none;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  box-shadow: 0 2px 10px rgba(21, 87, 153, 0.08);
-  transition: box-shadow 0.15s ease;
-}
-
-.task:hover {
-  box-shadow: 0 4px 16px rgba(21, 87, 153, 0.16);
-}
-
-.task-number {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.task-title {
-  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.task-text {
-  font-size: 1rem;
-}
-
-/* ---------- Footer ---------- */
-
-.footer {
-  margin-top: clamp(2.5rem, 7vw, 4rem);
-}
-
-/* ---------- Accessibility ---------- */
-
-a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-}
-
-.page-header a:focus-visible {
-  outline-color: #fff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .task {
-    transition: none;
-  }
-}
-
-/* ---------- Mobile ---------- */
-
-@media (max-width: 600px) {
-  .tasks {
-    grid-template-columns: 1fr;
-  }
-
-  .task {
-    min-height: 8rem;
-  }
-}
-
-/* ---------- Chart sections (CC1 to CC10): thin border, soft corners, almost no shadow ---------- */
-
-.page section {
-  margin-top: 2rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  box-shadow: 0 2px 10px rgba(21, 87, 153, 0.08);
-}
-
-/* Section titles in Cayman green */
-.chart-description h2 {
-  margin: 0 0 0.5rem;
-  color: var(--green);
-  font-size: clamp(1.3rem, 3vw, 1.7rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.chart-description p {
-  margin: 0 0 1rem;
-}
-
-/* Charts: never let a wide chart push the page sideways */
-figure {
-  margin: 1rem 0 0;
-  overflow-x: auto;
-}
-
-/* Hide placeholders that have no chart yet */
-figure:empty {
-  display: none;
-}
-
-/* Links in Cayman blue */
-.inline-link {
-  color: var(--link);
-  font-weight: 700;
-}
-
-.inline-link:hover {
-  color: var(--accent);
-}
-
-/* ---------- Sections: same width, height depends on the content ---------- */
-
-.sections {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);   /* every section is exactly as wide as the page */
-  gap: 2rem;
-  margin-top: 0;
-}
-
-.page .sections > section {
-  margin-top: 0;
-}
-
-/* ---------- Chart boxes: each chart keeps its own size, the box adapts to it ---------- */
-
-.chart-row {
-  display: grid;
-  /* Two equal columns when there is room, one per row when there is not */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
-  gap: 1.5rem;
-  margin-top: 1rem;
-}
-
-.chart-card {
-  min-width: 0;
-  padding: 0.75rem 1rem 1rem;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 0.4rem;
-}
-
-.chart-card h3 {
-  margin: 0 0 0.75rem;
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.chart-card figure {
-  margin: 0;
-  overflow-x: auto;      /* a very wide chart scrolls inside its box instead of being cut off */
-}
-
-/* Center the chart horizontally. Auto side margins center it when it is narrower than the box,
-   and do nothing when it is wider (so it scrolls instead of being cut off on the left). */
-.chart-card .vega-embed {
-  display: block;
-  width: fit-content;
-  margin-inline: auto;
-}
-
-/* Vega reserves 38px on the right for its "..." actions menu, which pushes the chart off-center.
-   Reserve the same space on the left so the chart itself is truly centered. */
-.chart-card .vega-embed.has-actions {
-  padding: 0 38px;
-}
-
-/* Charts that were redrawn to fit a narrow box take the full width of the box */
-figure.fluid .vega-embed {
-  width: 100%;
-  margin-inline: 0;
-}
-
-/* ---------- Phones ---------- */
-
-@media (max-width: 600px) {
-  .page {
-    padding: 1rem;
-  }
-
-  .page section {
-    padding: 1rem;
-  }
-
-  .sections {
-    gap: 1.25rem;
-  }
-
-  .chart-row {
-    gap: 1rem;
-  }
-
-  .chart-card {
-    padding: 0.6rem 0.6rem 0.75rem;
-  }
-
-  .chart-card h3 {
-    font-size: 1rem;
-  }
-}
-
-/* ---------- Policy topic and comment (CC3) ---------- */
-
-.policy-topic {
-  margin: 0 0 1rem;
-  padding: 0.75rem 1rem;
-  background: var(--sky);
-  border-left: 4px solid var(--accent);
-  border-radius: 0.4rem;
-}
-
-.policy-topic h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.policy-topic p {
-  margin: 0;
-  font-size: 1.1rem;
-}
-
-.policy-comment {
-  margin: 1rem 0 0;
-  padding: 0.75rem 1rem;
-  background: var(--mint);
-  border-left: 4px solid var(--green);   /* Cayman green */
-  border-radius: 0.4rem;
-}
-
-.policy-comment h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.policy-comment p {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-/* ---------- CC5: API and scraper tasks ---------- */
-
-/* Tasks with text below the chart are stacked, each one as wide as the section */
-.task-stack {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  margin-top: 1rem;
-}
-
-.api-details {
-  margin: 1rem 0 0;
-}
-
-.api-details dt {
-  margin-top: 0.9rem;
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-}
-
-.api-details dd {
-  margin: 0.2rem 0 0;
-}
-
-/* URLs: wrap instead of pushing the page sideways */
-.api-details code {
-  display: block;
-  padding: 0.5rem 0.75rem;
-  background: var(--sky);
-  border-radius: 0.3rem;
-  font-size: 0.9rem;
-  overflow-wrap: anywhere;
-}
-
-.notebook-link {
-  margin: 0 0 0.5rem;
-}
-
-/* ---------- Table of API elements (CC5) ---------- */
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-.api-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
-.api-table th,
-.api-table td {
-  padding: 0.6rem 0.75rem;
-  text-align: left;
-  vertical-align: top;
-  border: 1px solid var(--line);
-}
-
-.api-table th {
-  background: var(--sky);
-  font-weight: 800;
-}
-
-/* Code inside the table is inline (the URL boxes above are blocks) */
-.api-details .api-table code {
-  display: inline;
-  padding: 0.1rem 0.35rem;
-  font-size: 0.9em;
-  overflow-wrap: anywhere;
-}
-
-@media (min-width: 601px) {
-  /* Fixed columns: "Element" and "In this API" take just the width their text needs and never wrap.
-     Only the description column adjusts (it gets narrower or wider and wraps onto more lines). */
-  .api-table th:nth-child(1),
-  .api-table td:nth-child(1),
-  .api-table th:nth-child(2),
-  .api-table td:nth-child(2) {
-    width: 1%;              /* shrink the column to its content... */
-    white-space: nowrap;    /* ...and keep each name on one line */
-  }
-
-  .api-table th:nth-child(3),
-  .api-table td:nth-child(3) {
-    min-width: 10rem;       /* the description never gets thinner than this */
-  }
-}
-
-/* On phones each row becomes a small card: the column name appears before each value */
-@media (max-width: 600px) {
-  .api-table thead {
-    display: none;
-  }
-
-  .api-table,
-  .api-table tbody,
-  .api-table tr,
-  .api-table td {
-    display: block;
-    width: 100%;
-  }
-
-  .api-table tr {
-    margin-bottom: 0.75rem;
-    border: 1px solid var(--line);
-    border-radius: 0.4rem;
-    overflow: hidden;
-  }
-
-  .api-table td {
-    border: none;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .api-table td:last-child {
-    border-bottom: none;
-  }
-
-  .api-table td::before {
-    content: attr(data-label);
-    display: block;
-    margin-bottom: 0.15rem;
-    font-size: 0.75rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-  }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The head tag links to resources our page needs and defines information about it. Tags in the <head> aren't displayed on the page. -->
+
+  <!-- The title displayed in the browser tab, not on the page itself -->
+  <title>My Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <!-- This is a link to a stylesheet which contains rules about how each element on the page should be defined -->
+  <link rel="stylesheet" type="text/css" href="portfolio.css">
+
+  <!-- This is a link to the vega-lite packages which we're using to make graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+
+  <style>
+    /* CSS styles can be defined here, or in a separate CSS file */
+    #chartGrid {
+      display: flex;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header band with the Cayman gradient (full width) -->
+  <header class="page-header">
+    <div class="page-header-inner">
+
+      <!-- Top navigation: Home on the left, Project on the right -->
+      <nav class="top-nav" aria-label="Main">
+        <a href="index.html">&larr; Home</a>
+        <a href="https://mahernandezmo.github.io/project.html">Project &rarr;</a>
+      </nav>
+
+      <h1>Portfolio</h1>
+      <!-- The <br> splits the text in two lines: the first ends in "in", the second has the full course name -->
+      <p>Ten coding challenges (CCs) completed in<br>PP434 - Automated Data Visualisation for Policymaking.</p>
+    </div>
+  </header>
+
+  <div class="page">
+
+    <!-- IMPORTANT: every figure needs its own unique id (Location1, Location2, ...).
+         Two elements with the same id means vegaEmbed only fills the first one.
+         The ids go in order through the page: CC1 = 1-2, CC2 = 3-4, CC3 = 5-6, CC4 = 7-8, CC5 = 9-10,
+         CC6 = 11, CC7 = 12-13, CC8 = 14-15, CC9 = 16-17, CC10 = 18. -->
+
+    <main class="sections">
+
+    <section>
+      <div class="chart-description">
+        <h2>CC1. Hosting </h2>
+        <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
+          Add two charts using the vegaEmbed function.
+        </p>
+      </div>
+
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 1.1 </h3> <!-- EDIT: give the chart a title -->
+          <!-- This element will contain our vega-lite chart -->
+          <figure id="Location1"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 1.2</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location2"></figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="chart-description">
+        <h2>CC2. Building </h2>
+        <p>
+          Create two visualisations of your own.
+        </p>
+      </div>
+
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 2.1</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location3"></figure>
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 2.2</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location4"></figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="chart-description">
+        <h2>CC3. Policy debate </h2>
+        <p>
+          Produce two charts that support or refute a topic of policy debate.
+        </p>
+      </div>
+
+      <!-- POLICY TOPIC (max 25 words). EDIT the text inside the <p> -->
+      <div class="policy-topic">
+        <h3>Policy topic</h3>
+        <p>Policy topic.</p>
+      </div>
+
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 3.1</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location5"></figure>
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 3.2</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location6"></figure>
+        </div>
+
+      </div>
+
+      <!-- COMMENT on both charts (max 25 words). EDIT the text inside the <p> -->
+      <div class="policy-comment">
+        <h3>Comment</h3>
+        <p>Comment.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="chart-description">
+        <h2>CC4. Replication </h2>
+        <p>
+          Find a chart that a policy organisation, a journalist, think tank, television channel or company has used. Your challenge this week is to replicate it (first chart) and then improve it (second chart).
+        </p>
+      </div>
+
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 4.1. Replication </h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location7"></figure>
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 4.2. Improvement </h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location8"></figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="chart-description">
+        <h2>CC5. Accessing data </h2>
+        <p>
+          This has two tasks: (1) API, (2) Scraper.
+        </p>
+      </div>
+
+      <!-- The two tasks are stacked (full width) because they include text below the chart -->
+      <div class="task-stack">
+
+        <!-- ===== API task (1 point) ===== -->
+        <div class="chart-card">
+          <h3>5.1. API task</h3>
+
+          <!-- Chart with a live link to an API: put its spec in #Location9 (see the script at the bottom) -->
+          <figure id="Location9"></figure>
+
+          <!-- Functional description of the API, below the chart. EDIT each <dd> -->
+          <dl class="api-details">
+            <dt>Base URL</dt>
+            <dd><code>https://api.worldbank.org/v2/</code></dd>
+
+            <dt>Elements needed to call the data</dt>
+            <dd>
+              <!-- One row per element. To add a row, copy a whole <tr>...</tr> block. EDIT the texts -->
+              <div class="table-wrap">
+                <table class="api-table">
+                  <thead>
+                    <tr>
+                      <th>Element</th>
+                      <th>In this API</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Element"><code>/country/{codes}</code></td>
+                      <td data-label="In this API"><code>/country/COL;ARG</code></td>
+                      <td data-label="Description">One or more country codes, separated by semicolons. In this case I used ISO 3-letter codes, but ISO 2-letter codes also work.  <code>all</code> returns every country, and aggregates such as WLD (World) or LCN (Latin America &amp; Caribbean) also work.</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Element"><code>/indicator/{code}</code></td>
+                      <td data-label="In this API"><code>/indicator/NV.AGR.TOTL.ZS</code></td>
+                      <td data-label="Description">The indicator code. NV.AGR.TOTL.ZS is Agriculture, forestry, and fishing, value added (% of GDP) from World Development Indicators.</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Element"><code>format</code></td>
+                      <td data-label="In this API"><code>format=json</code></td>
+                      <td data-label="Description">Output format. If omitted, the API returns XML. In this case, I specified JSON as the output format.</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Element"><code>per_page</code></td>
+                      <td data-label="In this API"><code>per_page=1000</code></td>
+                      <td data-label="Description">Number of records returned per page. The default is 50, so it needs to be raised to get the full series in a single call.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Paragraph -->
+              <p>
+                In this example, I requested the full historical series by omitting the <code>date</code> parameter. However, the data can be filtered by year or year range by appending <code>&amp;date=</code> to the URL (for example, <code>&amp;date=2000:2020</code>). Other parameters can also be added with <code>&amp;</code> to return only the most recent values (<code>mrv=10</code>) or the most recent non-empty values (<code>mrnev=10</code>).
+              </p>
+            </dd>
+
+            <dt>Data returned</dt>
+            <dd>Write what comes back: is it JSON? Is it in clean (tidy) format? What does each field mean?</dd>
+
+            <dt>Full final URL used in the chart</dt>
+            <dd><code>https://api.worldbank.org/v2/country/COL;ARG/indicator/NV.AGR.TOTL.ZS?format=json&amp;per_page=1000</code></dd>
+          </dl>
+        </div>
+
+        <!-- ===== Scraper task (1 point) ===== -->
+        <div class="chart-card">
+          <h3>5.2. Scraper task</h3>
+
+          <!-- 1. Link to the Google Colab notebook (make sure it is publicly accessible!). EDIT the href -->
+          <p class="notebook-link">
+            <a class="inline-link" href="https://colab.research.google.com/">Open the Google Colab notebook &rarr;</a>
+          </p>
+
+          <!-- 2. Chart built with the scraped data: put its spec in #Location10 -->
+          <figure id="Location10"></figure>
+
+          <!-- 3. COMMENT (max 25 words): the data source, challenges, etc. EDIT the text inside the <p> -->
+          <div class="policy-comment">
+            <h3>Comment</h3>
+            <p>Comment.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="chart-description">
+        <h2>CC6. Loops </h2>
+        <p>
+          Make a separate page on your site, called “DevolutionDashboard.html”
+        </p>
+        <!-- Link to the separate dashboard page -->
+        <p><a class="inline-link" href="DevolutionDashboard.html">Open the dashboard &rarr;</a></p>
+      </div>
+
+      <figure id="Location11"></figure>
+    </section>
+
+    <section>
+      <div class="chart-description">
+        <h2>CC7. Maps</h2>
+        <p>
+          Produce two maps and embed them in your portfolio page.
+        </p>
+      </div>
+
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 7.1. Coordinates map </h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location12"></figure>
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 7.2. Choropleth </h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location13"></figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="chart-description">
+        <h2>CC8. Big Data </h2>
+        <p>
+          Produce two charts using a UK prices dataset provided in class. Explain, in no more than 50 words, what you have done.
+        </p>
+      </div>
+
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 8.1</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location14"></figure>
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 8.2</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location15"></figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="chart-description">
+        <h2>CC9. Interactive charts</h2>
+        <p>
+          Produce two charts that include interactivity
+        </p>
+      </div>
+
+      <!-- Two subsections side by side (they stack on small screens) -->
+      <div class="chart-row">
+
+        <div class="chart-card">
+          <h3>Chart 9.1</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location16"></figure>
+        </div>
+
+        <div class="chart-card">
+          <h3>Chart 9.2</h3> <!-- EDIT: give the chart a title -->
+          <figure id="Location17"></figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="chart-description">
+        <h2>CC10. Advanced Analysis and Machine Learning (ML)</h2>
+        <p>
+          Advanced analytic chart and machine learning tasks
+        </p>
+      </div>
+
+      <figure id="Location18"></figure>
+    </section>
+
+    </main>
+
+    <footer class="footer">
+      <a class="back" href="index.html">&larr; Home</a>
+    </footer>
+
+  </div>
+
+  <!-- This is a script, it's a way to run JavaScript code on the page -->
+  <script>
+    // This is a comment in JavaScript - it's a different language to HTML and CSS
+
+    // ----- Responsive charts -----
+    // On a phone a chart that is 400px wide does not fit in its box. This function loads the chart spec,
+    // and when the box is narrower than the chart it redraws the chart at the width of the box
+    // (a real redraw, not a zoom, so hovering and tapping still work correctly).
+    // Charts with hconcat / vconcat / concat / facet / repeat can't be resized this way,
+    // so they keep their size and scroll sideways inside their box.
+    const responsiveCharts = [];
+
+    function embedResponsive(selector, specUrl) {
+      const entry = { selector: selector, specUrl: specUrl, spec: null };
+      responsiveCharts.push(entry);
+      fetch(specUrl)
+        .then(response => response.json())
+        .then(spec => { entry.spec = spec; drawChart(entry); })
+        .catch(() => vegaEmbed(selector, specUrl)); // if anything fails, use the normal embed
+    }
+
+    function drawChart(entry) {
+      const figure = document.querySelector(entry.selector);
+      if (!figure || !entry.spec) return;
+
+      const spec = JSON.parse(JSON.stringify(entry.spec));   // work on a copy
+      const isPhone = window.innerWidth < 600;
+      const simple = !['hconcat', 'vconcat', 'concat', 'facet', 'repeat'].some(key => key in spec);
+      const naturalWidth = typeof spec.width === 'number' ? spec.width : 0;
+
+      // Resize only when the box is narrower than the chart (about 110px extra for axes and legend)
+      const fluid = simple && naturalWidth > 0 && figure.clientWidth < naturalWidth + 110;
+      figure.classList.toggle('fluid', fluid);
+
+      if (fluid) {
+        spec.width = 'container';
+        spec.autosize = { type: 'fit', contains: 'padding', resize: true };
+      }
+      // The "..." menu takes space, so it is hidden on phones
+      vegaEmbed(entry.selector, spec, { actions: !isPhone });
+    }
+
+    // Redraw when the screen width changes (rotating the phone, resizing the window)
+    let lastWidth = window.innerWidth;
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (window.innerWidth !== lastWidth) {   // ignore height-only changes (phone address bar)
+          lastWidth = window.innerWidth;
+          responsiveCharts.forEach(drawChart);
+        }
+      }, 250);
+    });
+
+    let figure_1_spec = "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/Unemp_level_over16.json"; // We're storing the URL of the graph we want to display in a variable
+    // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
+    embedResponsive('#Location1', figure_1_spec);
+
+    let figure_2_spec = "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/Food_gasemissions.json";
+    embedResponsive('#Location2', figure_2_spec);
+
+    let figure_3_spec = "Mexico_inflation.json";
+    embedResponsive('#Location3', figure_3_spec);
+
+    let figure_4_spec = "US_imports.json";
+    embedResponsive('#Location4', figure_4_spec);
+
+    let figure_9_spec = "Agriculture_share.json";
+    embedResponsive('#Location9', figure_9_spec);
+
+    // Charts still to add. Each id appears only once on the page:
+    // CC3  -> #Location5 and #Location6
+    // CC4  -> #Location7 and #Location8
+    // CC5  -> #Location9 (API chart, done) and #Location10 (scraper chart)
+    // CC6  -> #Location11
+    // CC7  -> #Location12 and #Location13
+    // CC8  -> #Location14 and #Location15
+    // CC9  -> #Location16 and #Location17
+    // CC10 -> #Location18
+    // e.g.
+    // let figure_5_spec = "chart5.json";
+    // embedResponsive('#Location5', figure_5_spec);
+
+  </script>
+
+</body>
+</html>
