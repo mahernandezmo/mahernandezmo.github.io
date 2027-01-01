@@ -1,0 +1,49 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Top 10 Colombian Departments by Population (2020)",
+  "width": 500,
+  "height": 350,
+  "data": {
+    "url": "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/top10_colombian_departments.csv",
+    "format": {"type": "csv"}
+  },
+  "view": {"stroke": null},
+  "encoding": {
+    "y": {
+      "field": "department",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null,
+      "axis": {
+        "labelFontSize": 14
+      }
+    },
+    "x": {
+      "field": "population",
+      "type": "quantitative",
+      "title": null,
+      "axis": {
+        "format": "~s",
+        "grid": false,
+        "labelFontSize": 12
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "bar", "color": "seagreen"}
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 13,
+        "color": "#222222"
+      },
+      "encoding": {
+        "text": {"field": "population", "type": "quantitative", "format": ",.0f"}
+      }
+    }
+  ]
+}
