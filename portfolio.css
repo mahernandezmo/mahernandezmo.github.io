@@ -518,3 +518,10 @@ figure.fluid .vega-embed {
 .api-details dd > p:first-child {
   margin-top: 0;
 }
+
+/* Links side by side (they wrap onto a second line on narrow screens) */
+.api-details .link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+}
