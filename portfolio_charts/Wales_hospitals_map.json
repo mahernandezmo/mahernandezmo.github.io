@@ -1,7 +1,12 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "background": "white",
-  "padding": {"left": 5, "top": 5, "bottom": 5, "right": 170},
+  "padding": {
+    "left": 5,
+    "top": 5,
+    "bottom": 5,
+    "right": 5
+  },
   "title": {
     "text": "NHS hospitals in Wales",
     "subtitle": "Source: Welsh Government, Data Map Wales (Hospitals, March 2021), OGL; boundaries: ONS",
@@ -11,47 +16,100 @@
   },
   "width": 300,
   "height": 350,
-  "projection": {"type": "mercator"},
+  "projection": {
+    "type": "mercator"
+  },
   "config": {
-    "view": {"stroke": null},
-    "legend": {"labelColor": "#2b2f33", "titleColor": "#2b2f33"}
+    "view": {
+      "stroke": null
+    },
+    "legend": {
+      "labelColor": "#2b2f33",
+      "titleColor": "#2b2f33"
+    }
   },
   "layer": [
     {
       "data": {
         "url": "/portfolio_charts/LAD_WLS_2026_05.json",
-        "format": {"type": "topojson", "feature": "geog"}
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
       },
-      "mark": {"type": "geoshape", "fill": "#eceff1", "stroke": "white", "strokeWidth": 0.8}
+      "mark": {
+        "type": "geoshape",
+        "fill": "#eceff1",
+        "stroke": "white",
+        "strokeWidth": 0.8
+      }
     },
     {
       "data": {
         "url": "/portfolio_charts/hospitals_wales_nhs.csv"
       },
-      "mark": {"type": "circle", "size": 90, "opacity": 0.92, "stroke": "white", "strokeWidth": 0.8},
+      "mark": {
+        "type": "circle",
+        "size": 90,
+        "opacity": 0.92,
+        "stroke": "white",
+        "strokeWidth": 0.8
+      },
       "encoding": {
-        "longitude": {"field": "lon", "type": "quantitative"},
-        "latitude": {"field": "lat", "type": "quantitative"},
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
         "color": {
           "field": "category",
           "type": "nominal",
           "scale": {
-            "domain": ["Major A&E", "Minor injuries unit", "Acute / specialist", "Community / day hospital", "Mental health"],
-            "range": ["#d1495b", "#edae49", "#00798c", "#66a182", "#6a4c93"]
+            "domain": [
+              "Major A&E",
+              "Minor injuries unit",
+              "Acute / specialist",
+              "Community / day hospital",
+              "Mental health"
+            ],
+            "range": [
+              "#d1495b",
+              "#edae49",
+              "#00798c",
+              "#66a182",
+              "#6a4c93"
+            ]
           },
           "legend": {
             "title": "Type of hospital",
-            "orient": "none",
-            "legendX": 315,
-            "legendY": 150
+            "orient": "bottom",
+            "direction": "vertical"
           }
         },
         "tooltip": [
-          {"field": "name", "title": "Hospital"},
-          {"field": "type", "title": "Type"},
-          {"field": "health_board", "title": "Health board"},
-          {"field": "local_authority", "title": "Local authority"},
-          {"field": "open_24h", "title": "Open 24 hours"}
+          {
+            "field": "name",
+            "title": "Hospital"
+          },
+          {
+            "field": "type",
+            "title": "Type"
+          },
+          {
+            "field": "health_board",
+            "title": "Health board"
+          },
+          {
+            "field": "local_authority",
+            "title": "Local authority"
+          },
+          {
+            "field": "open_24h",
+            "title": "Open 24 hours"
+          }
         ]
       }
     }
