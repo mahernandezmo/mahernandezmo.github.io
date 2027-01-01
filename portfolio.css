@@ -59,7 +59,7 @@ body {
 }
 
 .page-header p {
-  max-width: 36rem;
+  max-width: 48rem;
   margin: 1rem auto 0;
   font-size: clamp(1.05rem, 2.5vw, 1.3rem);
   color: rgba(255, 255, 255, 0.92);
