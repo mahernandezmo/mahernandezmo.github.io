@@ -31,14 +31,10 @@
 const BASE = "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/data/";
 
 // One entry per chart (file names match the ones saved by the notebook)
-const charts = [
-  { file: "series1.json", color: "#1f77b4" },
-  { file: "series2.json", color: "#ff7f0e" },
-  { file: "series3.json", color: "#2ca02c" },
-  { file: "series4.json", color: "#d62728" },
-  { file: "series5.json", color: "#9467bd" },
-  { file: "series6.json", color: "#8c564b" }
-];
+const files = ["series1.json", "series2.json", "series3.json", "series4.json", "series5.json", "series6.json"];
+
+// Same colour for every chart
+const COLOR = "#d62728";
 
 // ONS series come as "months", "quarters" or "years"
 function extractPoints(json) {
@@ -61,11 +57,22 @@ function prettyDate(label) {
   return label;
 }
 
-// ---- LOOP: the embed code is written ONCE and runs six times ----
 const dashboard = document.getElementById("dashboard");
 
-for (let i = 0; i < charts.length; i++) {
-  const cfg = charts[i];
+// Start all downloads first (loop), so the charts can share the same scale
+const requests = [];
+for (let i = 0; i < files.length; i++) {
+  requests.push(fetch(BASE + files[i]).then(r => r.json()));
+}
+
+// One common y-axis maximum: the highest value across all six series, rounded up
+const yMax = Promise.all(requests).then(all => {
+  const highest = Math.max(...all.flatMap(json => extractPoints(json).values.filter(v => !isNaN(v))));
+  return Math.ceil(highest);
+});
+
+// ---- LOOP: the embed code is written ONCE and runs six times ----
+for (let i = 0; i < files.length; i++) {
 
   // create the card and canvas for this chart
   const card = document.createElement("div");
@@ -73,15 +80,16 @@ for (let i = 0; i < charts.length; i++) {
   card.innerHTML = `<h3 id="title${i}">Loading…</h3><canvas id="chart${i}"></canvas>`;
   dashboard.appendChild(card);
 
-  // load the data and draw the chart
-  fetch(BASE + cfg.file)
-    .then(r => r.json())
-    .then(json => {
+  // draw the chart once its data and the shared maximum are ready
+  Promise.all([requests[i], yMax])
+    .then(([json, max]) => {
       const { labels, values } = extractPoints(json);
+
       // Series titles look like "LFS: ILO unemployment rate: Scotland: Female: %: SA",
       // so the region is the third part when split by ":"
       const title = json.description.title.split(":")[2].trim();
       document.getElementById("title" + i).textContent = title;
+
       new Chart(document.getElementById("chart" + i), {
         type: "line",
         data: {
@@ -89,8 +97,8 @@ for (let i = 0; i < charts.length; i++) {
           datasets: [{
             label: title,
             data: values,
-            borderColor: cfg.color,
-            backgroundColor: cfg.color,
+            borderColor: COLOR,
+            backgroundColor: COLOR,
             pointRadius: 0,
             borderWidth: 2,
             tension: 0.2
@@ -119,13 +127,20 @@ for (let i = 0; i < charts.length; i++) {
               },
               grid: { display: false }
             },
-            y: { title: { display: true, text: "%" } }
+            y: {
+              min: 0,
+              max: max,               // same y-axis range in all six charts
+              title: { display: true, text: "%" },
+              // soft, light horizontal grid lines
+              grid: { color: "rgba(0, 0, 0, 0.06)", lineWidth: 1 },
+              border: { display: false }
+            }
           }
         }
       });
     })
     .catch(err => {
-      card.insertAdjacentHTML('beforeend', `<p style="color:red">Error loading ${cfg.file}</p>`);
+      card.insertAdjacentHTML("beforeend", `<p style="color:red">Error loading ${files[i]}</p>`);
       console.error(err);
     });
 }
