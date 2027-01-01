@@ -59,3 +59,9 @@ header a {
   margin-top: 0;
   font-size: 1.1rem;
 }
+
+/* Indicator title in the header */
+.indicator {
+  font-size: 2rem;
+  margin: 10px 0;
+}
