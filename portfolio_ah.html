@@ -41,14 +41,17 @@
       </nav>
 
       <h1>Portfolio</h1>
-      <p>Ten coding challenges (CCs) completed in PP434 - Automated Data Visualisation for Policymaking.</p>
+      <!-- The <br> splits the text in two lines: the first ends in "in", the second has the full course name -->
+      <p>Ten coding challenges (CCs) completed in<br>PP434 - Automated Data Visualisation for Policymaking.</p>
     </div>
   </header>
 
   <div class="page">
 
     <!-- IMPORTANT: every figure needs its own unique id (Location1, Location2, ...).
-         Two elements with the same id means vegaEmbed only fills the first one. -->
+         Two elements with the same id means vegaEmbed only fills the first one.
+         The ids go in order through the page: CC1 = 1-2, CC2 = 3-4, CC3 = 5-6, CC4 = 7-8, CC5 = 9-10,
+         CC6 = 11, CC7 = 12-13, CC8 = 14-15, CC9 = 16-17, CC10 = 18. -->
 
     <main class="sections">
 
@@ -176,13 +179,13 @@
         <div class="chart-card">
           <h3>5.1. API task</h3>
 
-          <!-- Chart with a live link to an API: put its spec in #Location6 (see the script at the bottom) -->
+          <!-- Chart with a live link to an API: put its spec in #Location9 (see the script at the bottom) -->
           <figure id="Location9"></figure>
 
           <!-- Functional description of the API, below the chart. EDIT each <dd> -->
           <dl class="api-details">
             <dt>Base URL</dt>
-            <dd><code>https://api.worldbank.org/v2</code></dd>
+            <dd><code>https://api.worldbank.org/v2/</code></dd>
 
             <dt>Elements needed to call the data</dt>
             <dd>Write the parameters the API needs (for example: series id, API key, dates, file type).</dd>
@@ -191,7 +194,7 @@
             <dd>Write what comes back: is it JSON? Is it in clean (tidy) format? What does each field mean?</dd>
 
             <dt>Full final URL used in the chart</dt>
-            <dd><code>https://api.worldbank.org/v2/country/COL;ARG/indicator/NV.AGR.TOTL.ZS?format=json&per_page=1000</code></dd>
+            <dd><code>https://api.worldbank.org/v2/country/COL;ARG/indicator/NV.AGR.TOTL.ZS?format=json&amp;per_page=1000</code></dd>
           </dl>
         </div>
 
@@ -204,8 +207,8 @@
             <a class="inline-link" href="https://colab.research.google.com/">Open the Google Colab notebook &rarr;</a>
           </p>
 
-          <!-- 2. Chart built with the scraped data: put its spec in #Location18 -->
-          <figure id="Location18"></figure>
+          <!-- 2. Chart built with the scraped data: put its spec in #Location10 -->
+          <figure id="Location10"></figure>
 
           <!-- 3. COMMENT (max 25 words): the data source, challenges, etc. EDIT the text inside the <p> -->
           <div class="policy-comment">
@@ -227,7 +230,7 @@
         <p><a class="inline-link" href="DevolutionDashboard.html">Open the dashboard &rarr;</a></p>
       </div>
 
-      <figure id="Location7"></figure>
+      <figure id="Location11"></figure>
     </section>
 
     <section>
@@ -243,12 +246,12 @@
 
         <div class="chart-card">
           <h3>Chart 7.1. Coordinates map </h3> <!-- EDIT: give the chart a title -->
-          <figure id="Location8"></figure>
+          <figure id="Location12"></figure>
         </div>
 
         <div class="chart-card">
           <h3>Chart 7.2. Choropleth </h3> <!-- EDIT: give the chart a title -->
-          <figure id="Location15"></figure>
+          <figure id="Location13"></figure>
         </div>
 
       </div>
@@ -267,12 +270,12 @@
 
         <div class="chart-card">
           <h3>Chart 8.1</h3> <!-- EDIT: give the chart a title -->
-          <figure id="Location9"></figure>
+          <figure id="Location14"></figure>
         </div>
 
         <div class="chart-card">
           <h3>Chart 8.2</h3> <!-- EDIT: give the chart a title -->
-          <figure id="Location16"></figure>
+          <figure id="Location15"></figure>
         </div>
 
       </div>
@@ -291,7 +294,7 @@
 
         <div class="chart-card">
           <h3>Chart 9.1</h3> <!-- EDIT: give the chart a title -->
-          <figure id="Location10"></figure>
+          <figure id="Location16"></figure>
         </div>
 
         <div class="chart-card">
@@ -310,7 +313,7 @@
         </p>
       </div>
 
-      <figure id="Location11"></figure>
+      <figure id="Location18"></figure>
     </section>
 
     </main>
@@ -389,26 +392,21 @@
     let figure_4_spec = "US_imports.json";
     embedResponsive('#Location4', figure_4_spec);
 
-
     let figure_9_spec = "Agriculture_share.json";
     embedResponsive('#Location9', figure_9_spec);
 
-    // Second charts of CC3, CC4, CC7, CC8 and CC9, plus the first ones when you have them:
-    // CC3 -> #Location12 and #Location13
-    // CC4 -> #Location5 and #Location14
-    // CC5 -> #Location6 (API chart) and #Location18 (scraper chart)
-    // CC7 -> #Location8 and #Location15
-    // CC8 -> #Location9 and #Location16
-    // CC9 -> #Location10 and #Location17
+    // Charts still to add. Each id appears only once on the page:
+    // CC3  -> #Location5 and #Location6
+    // CC4  -> #Location7 and #Location8
+    // CC5  -> #Location9 (API chart, done) and #Location10 (scraper chart)
+    // CC6  -> #Location11
+    // CC7  -> #Location12 and #Location13
+    // CC8  -> #Location14 and #Location15
+    // CC9  -> #Location16 and #Location17
+    // CC10 -> #Location18
     // e.g.
-    // let figure_4_spec = "chart4.json";
-    // embedResponsive('#Location4', figure_4_spec);
-
-    // Do you want to add more graphs?
-    // Define a new spec variable, then call embedResponsive with the matching unique id.
-    // e.g.
-    // let figure_4_spec = "chart4.json";
-    // embedResponsive('#Location4', figure_4_spec);
+    // let figure_5_spec = "chart5.json";
+    // embedResponsive('#Location5', figure_5_spec);
 
   </script>
 
