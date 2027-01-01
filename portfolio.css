@@ -436,6 +436,23 @@ figure.fluid .vega-embed {
   overflow-wrap: anywhere;
 }
 
+@media (min-width: 601px) {
+  /* Fixed columns: "Element" and "In this API" take just the width their text needs and never wrap.
+     Only the description column adjusts (it gets narrower or wider and wraps onto more lines). */
+  .api-table th:nth-child(1),
+  .api-table td:nth-child(1),
+  .api-table th:nth-child(2),
+  .api-table td:nth-child(2) {
+    width: 1%;              /* shrink the column to its content... */
+    white-space: nowrap;    /* ...and keep each name on one line */
+  }
+
+  .api-table th:nth-child(3),
+  .api-table td:nth-child(3) {
+    min-width: 10rem;       /* the description never gets thinner than this */
+  }
+}
+
 /* On phones each row becomes a small card: the column name appears before each value */
 @media (max-width: 600px) {
   .api-table thead {
