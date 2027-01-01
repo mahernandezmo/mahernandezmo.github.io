@@ -402,3 +402,78 @@ figure.fluid .vega-embed {
 .notebook-link {
   margin: 0 0 0.5rem;
 }
+
+/* ---------- Table of API elements (CC5) ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.api-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.api-table th,
+.api-table td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--line);
+}
+
+.api-table th {
+  background: var(--sky);
+  font-weight: 800;
+}
+
+/* Code inside the table is inline (the URL boxes above are blocks) */
+.api-details .api-table code {
+  display: inline;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+/* On phones each row becomes a small card: the column name appears before each value */
+@media (max-width: 600px) {
+  .api-table thead {
+    display: none;
+  }
+
+  .api-table,
+  .api-table tbody,
+  .api-table tr,
+  .api-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .api-table tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    overflow: hidden;
+  }
+
+  .api-table td {
+    border: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .api-table td:last-child {
+    border-bottom: none;
+  }
+
+  .api-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+}
