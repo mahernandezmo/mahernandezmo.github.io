@@ -1,0 +1,102 @@
+name,health_board,local_authority,type,postcode,open_24h,lat,lon,category
+The Grange University Hospital,Aneurin Bevan,Torfaen,Major A&E Unit,NP44 2DF,Yes,51.64931,-2.99645,Major A&E
+Ysbyty Aneurin Bevan,Aneurin Bevan,Blaenau Gwent,Minor Injuries Unit,NP23 6GL,No,51.76817,-3.20274,Minor injuries unit
+Ysbyty Ystrad Fawr,Aneurin Bevan,Caerphilly,Minor Injuries Unit,CF82 7GP,Yes,51.63437,-3.23477,Minor injuries unit
+Nevill Hall Hospital,Aneurin Bevan,Monmouthshire,Minor Injuries Unit,NP7 7EG,Yes,51.82445,-3.03425,Minor injuries unit
+Royal Gwent Hospital,Aneurin Bevan,Newport,Minor Injuries Unit,NP20 2UB,Yes,51.57979,-2.99816,Minor injuries unit
+St. Woolos Hospital,Aneurin Bevan,Newport,Other - Acute,NP20 4SZ,No,51.58225,-3.00282,Acute / specialist
+Chepstow Community Hospital,Aneurin Bevan,Monmouthshire,Other - Community,NP16 5YX,No,51.63939,-2.68657,Community / day hospital
+Monnow Vale Health & Social Care Facility,Aneurin Bevan,Monmouthshire,Other - Community,NP25 5BL,No,51.8102,-2.72522,Community / day hospital
+County Hospital,Aneurin Bevan,Torfaen,Other - Community,NP4 5YA,No,51.69171,-3.0263,Community / day hospital
+Llanfrechfa Grange,Aneurin Bevan,Torfaen,Other - Psychiatric: Learning disability,NP44 8YN,No,51.64629,-2.99634,Mental health
+Cwm Coch Unit,Aneurin Bevan,Blaenau Gwent,Other - Psychiatric: Mental Illness,NP23 6GL,No,51.76817,-3.20274,Mental health
+Ysbyty'r Tri Chwm,Aneurin Bevan,Blaenau Gwent,Other - Psychiatric: Mental Illness,NP23 6HA,No,51.7918,-3.21653,Mental health
+Maindiff Court Hospital,Aneurin Bevan,Monmouthshire,Other - Psychiatric: Mental Illness,NP7 8NF,No,51.83291,-2.99494,Mental health
+St. Cadocs Hospital,Aneurin Bevan,Newport,Other - Psychiatric: Mental Illness,NP18 3XQ,No,51.61318,-2.96674,Mental health
+Talygarn Unit,Aneurin Bevan,Torfaen,Other - Psychiatric: Mental Illness,NP4 5YA,No,51.68976,-3.02526,Mental health
+Glan Clwyd Hospital,Betsi Cadwaladr,Denbighshire,Major A&E Unit,LL18 5UJ,Yes,53.27177,-3.49635,Major A&E
+Ysbyty Gwynedd,Betsi Cadwaladr,Gwynedd,Major A&E Unit,LL57 2PW,Yes,53.20904,-4.15983,Major A&E
+Wrexham Maelor Hospital,Betsi Cadwaladr,Wrexham,Major A&E Unit,LL13 7TD,Yes,53.04597,-3.008,Major A&E
+Llandudno General Hospital,Betsi Cadwaladr,Conwy,Minor Injuries Unit,LL30 1LB,No,53.31138,-3.82795,Minor injuries unit
+Denbigh Community Hospital,Betsi Cadwaladr,Denbighshire,Minor Injuries Unit,LL16 3ES,No,53.18604,-3.40988,Minor injuries unit
+Holywell Community Hospital,Betsi Cadwaladr,Flintshire,Minor Injuries Unit,CH8 7TZ,No,53.26942,-3.21638,Minor injuries unit
+Mold Community Hospital,Betsi Cadwaladr,Flintshire,Minor Injuries Unit,CH7 1XG,No,53.1696,-3.14776,Minor injuries unit
+Bryn Beryl Hospital,Betsi Cadwaladr,Gwynedd,Minor Injuries Unit,LL53 6TT,No,52.91218,-4.39475,Minor injuries unit
+Dolgellau & Barmouth District Hospital,Betsi Cadwaladr,Gwynedd,Minor Injuries Unit,LL40 1NT,No,52.74075,-3.88178,Minor injuries unit
+Tywyn Memorial Hospital,Betsi Cadwaladr,Gwynedd,Minor Injuries Unit,LL36 9HH,No,52.58413,-4.08131,Minor injuries unit
+Ysbyty Alltwen,Betsi Cadwaladr,Gwynedd,Minor Injuries Unit,LL49 9AQ,Yes,52.94061,-4.14944,Minor injuries unit
+Ysbyty Penrhos Stanley,Betsi Cadwaladr,Isle of Anglesey,Minor Injuries Unit,LL65 2QA,No,53.30438,-4.61585,Minor injuries unit
+Abergele Hospital,Betsi Cadwaladr,Conwy,Other - Community,LL22 8DP,No,53.26627,-3.58038,Community / day hospital
+Amethyst SARC,Betsi Cadwaladr,Conwy,Other - Community,LL29 8AB,No,53.2878,-3.71403,Community / day hospital
+Colwyn Bay Community Hospital,Betsi Cadwaladr,Conwy,Other - Community,LL29 8AY,No,53.28826,-3.71047,Community / day hospital
+Royal Alexandra Hospital,Betsi Cadwaladr,Denbighshire,Other - Community,LL18 3AS,No,53.32665,-3.48067,Community / day hospital
+Ruthin Community Hospital,Betsi Cadwaladr,Denbighshire,Other - Community,LL15 1PS,No,53.11303,-3.30281,Community / day hospital
+Deeside Community Hospital,Betsi Cadwaladr,Flintshire,Other - Community,CH5 1XS,No,53.20261,-3.04142,Community / day hospital
+Eryri Hospital,Betsi Cadwaladr,Gwynedd,Other - Community,LL55 2YE,No,53.1301,-4.2628,Community / day hospital
+Chirk Community Hospital,Betsi Cadwaladr,Wrexham,Other - Community,LL14 5LN,No,52.94351,-3.05209,Community / day hospital
+Cefni Hospital,Betsi Cadwaladr,Isle of Anglesey,Other - Community Hospital: Elderly Mental Infirm,LL77 7PP,No,53.25659,-4.30428,Mental health
+Nant Y Glyn Health Resource Centre,Betsi Cadwaladr,Conwy,Other - Day Hospital,LL29 7PY,No,53.29006,-3.72188,Community / day hospital
+Hafod Mental Health Resource Centre,Betsi Cadwaladr,Denbighshire,Other - Day Hospital,LL18 3EU,No,53.32548,-3.48129,Community / day hospital
+Bodnant EMI Unit,Betsi Cadwaladr,Conwy,Other - Psychiatric: Mental Illness,LL30 1QY,No,53.3133,-3.83082,Mental health
+Bryn Hesketh Unit,Betsi Cadwaladr,Conwy,Other - Psychiatric: Mental Illness,LL29 8AT,No,53.28756,-3.70981,Mental health
+North Wales Adolescent Service,Betsi Cadwaladr,Conwy,Other - Psychiatric: Mental Illness,LL22 8DP,No,53.26537,-3.57904,Mental health
+Ablett Unit,Betsi Cadwaladr,Denbighshire,Other - Psychiatric: Mental Illness,LL18 5UJ,No,53.26983,-3.49791,Mental health
+Glan Traeth,Betsi Cadwaladr,Denbighshire,Other - Psychiatric: Mental Illness,LL18 3AS,No,53.32631,-3.48139,Mental health
+Bryn y Neuadd Hospital,Betsi Cadwaladr,Conwy,Other - Psychiatric: Mental Illness/Learning Disability,LL33 0HH,No,53.25243,-3.98396,Mental health
+North Wales Cancer Treatment Centre,Betsi Cadwaladr,Denbighshire,Other - Specialist acute,LL18 5UJ,No,53.27292,-3.496,Acute / specialist
+University Hospital of Wales,Cardiff and Vale,Cardiff,Major A&E Unit,CF14 4XW,Yes,51.50716,-3.18985,Major A&E
+Barry Hospital,Cardiff and Vale,Vale of Glamorgan,Minor Injuries Unit,CF62 8YH,No,51.41383,-3.28503,Minor injuries unit
+Cardiff Royal Infirmary,Cardiff and Vale,Cardiff,Other - Community,CF24 0SZ,No,51.48503,-3.16291,Community / day hospital
+Noah's Ark Children's Hospital for Wales,Cardiff and Vale,Cardiff,Other - Community,CF14 4XW,No,51.50786,-3.18875,Community / day hospital
+St. Davids Hospital (Cardiff),Cardiff and Vale,Cardiff,Other - Community,CF11 9XB,No,51.48201,-3.19368,Community / day hospital
+University Hospital Llandough,Cardiff and Vale,Vale of Glamorgan,Other - Major acute,CF64 2XX,No,51.44964,-3.20264,Acute / specialist
+Whitchurch Hospital,Cardiff and Vale,Cardiff,Other - Psychiatric: Mental Illness,CF14 7XB,No,51.51724,-3.23177,Mental health
+Rookwood Hospital,Cardiff and Vale,Cardiff,Other - Specialist acute,CF5 2YN,No,51.49475,-3.22579,Acute / specialist
+University Dental Hospital,Cardiff and Vale,Cardiff,Other - Specialist acute,CF14 4XY,No,51.50674,-3.1925,Acute / specialist
+Princess of Wales Hospital,Cwm Taf Morgannwg,Bridgend,Major A&E Unit,CF31 1RQ,Yes,51.51782,-3.57172,Major A&E
+Prince Charles Hospital,Cwm Taf Morgannwg,Merthyr Tydfil,Major A&E Unit,CF47 9DT,Yes,51.76413,-3.3849,Major A&E
+Royal Glamorgan Hospital,Cwm Taf Morgannwg,Rhondda Cynon Taf,Major A&E Unit,CF72 8XR,Yes,51.54789,-3.39124,Major A&E
+Ysbyty Cwm Cynon,Cwm Taf Morgannwg,Rhondda Cynon Taf,Minor Injuries Unit,CF45 4BZ,No,51.68692,-3.39284,Minor injuries unit
+Ysbyty Cwm Rhondda,Cwm Taf Morgannwg,Rhondda Cynon Taf,Minor Injuries Unit,CF40 2LX,No,51.63627,-3.45007,Minor injuries unit
+Pontypridd & District Cottage Hospital (Y Bwthyn),Cwm Taf Morgannwg,Rhondda Cynon Taf,Other - Acute,CF37 4AL,No,51.60239,-3.32595,Acute / specialist
+Maesteg Community Hospital,Cwm Taf Morgannwg,Bridgend,Other - Community,CF34 9PW,No,51.61109,-3.66964,Community / day hospital
+Dewi Sant Hospital,Cwm Taf Morgannwg,Rhondda Cynon Taf,Other - Community,CF37 1LB,No,51.59813,-3.34369,Community / day hospital
+Ysbyty George Thomas,Cwm Taf Morgannwg,Rhondda Cynon Taf,Other - Community,CF42 6YG,No,51.6553,-3.50297,Community / day hospital
+Glanrhyd Hospital,Cwm Taf Morgannwg,Bridgend,Other - Psychiatric: Mental Illness,CF31 4LN,No,51.52597,-3.58595,Mental health
+Glangwili General Hospital,Hywel Dda,Carmarthenshire,Major A&E Unit,SA31 2AF,Yes,51.86753,-4.28476,Major A&E
+Bronglais General Hospital,Hywel Dda,Ceredigion,Major A&E Unit,SY23 1ER,Yes,52.41608,-4.0716,Major A&E
+Withybush General Hospital,Hywel Dda,Pembrokeshire,Major A&E Unit,SA61 2PZ,Yes,51.81313,-4.96504,Major A&E
+Llandovery Hospital,Hywel Dda,Carmarthenshire,Minor Injuries Unit,SA20 0LA,No,51.9986,-3.797,Minor injuries unit
+Prince Philip Hospital,Hywel Dda,Carmarthenshire,Minor Injuries Unit,SA14 8QF,Yes,51.6919,-4.13478,Minor injuries unit
+Cardigan Integrated Care Centre,Hywel Dda,Ceredigion,Minor Injuries Unit,SA43 1JX,No,52.08873,-4.6628,Minor injuries unit
+Tenby Walk-In Centre,Hywel Dda,Pembrokeshire,Minor Injuries Unit,SA70 8AG,No,51.67759,-4.70287,Minor injuries unit
+Amman Valley Hospital,Hywel Dda,Carmarthenshire,Other - Community,SA18 2BQ,No,51.80829,-3.92365,Community / day hospital
+Aberaeron Integrated Care Centre,Hywel Dda,Ceredigion,Other - Community,SA46 0DY,No,52.23769,-4.25744,Community / day hospital
+Tregaron Hospital,Hywel Dda,Ceredigion,Other - Community,SY25 6JP,No,52.21552,-3.93683,Community / day hospital
+South Pembrokeshire Hospital,Hywel Dda,Pembrokeshire,Other - Community,SA72 6SY,No,51.69285,-4.95616,Community / day hospital
+Brynmair Clinic Day Hospital,Hywel Dda,Carmarthenshire,Other - Day Hospital,SA15 3HF,No,51.68536,-4.16239,Community / day hospital
+Swn-y-Gwynt Day Hospital,Hywel Dda,Carmarthenshire,Other - Day Hospital,SA18 3AS,No,51.79388,-3.99589,Community / day hospital
+Gorwelion Day Hospital,Hywel Dda,Ceredigion,Other - Day Hospital,SY23 1HB,No,52.41228,-4.07098,Community / day hospital
+Bro Cerwyn / St Brynach Day Hospitals,Hywel Dda,Pembrokeshire,Other - Psychiatric: Mental Illness,SA61 2PG,No,51.81364,-4.96109,Mental health
+"Cwm Seren, Tudor House & Ty Bryn",Hywel Dda,Carmarthenshire,Other - Psychiatric: Mental Illness/Learning Disability,SA31 3HB,No,51.85677,-4.33796,Mental health
+Brecon War Memorial Hospital,Powys Teaching,Powys,Minor Injuries Unit,LD3 7NS,Yes,51.94887,-3.38441,Minor injuries unit
+Llandrindod Wells County War Memorial Hospital,Powys Teaching,Powys,Minor Injuries Unit,LD1 5HF,No,52.24352,-3.37668,Minor injuries unit
+Victoria Memorial Hospital,Powys Teaching,Powys,Minor Injuries Unit,SY21 7DU,Yes,52.66229,-3.14334,Minor injuries unit
+Ystradgynlais Community Hospital,Powys Teaching,Powys,Minor Injuries Unit,SA9 1AU,No,51.76705,-3.7644,Minor injuries unit
+Bronllys Hospital,Powys Teaching,Powys,Other - Community,LD3 0LY,No,52.00719,-3.25908,Community / day hospital
+Glan Irfon Health and Social Care Centre (Builth Wells),Powys Teaching,Powys,Other - Community,LD2 3DG,No,52.15194,-3.41371,Community / day hospital
+Knighton Hospital,Powys Teaching,Powys,Other - Community,LD7 1DF,No,52.34202,-3.04954,Community / day hospital
+Llanidloes War Memorial Hospital,Powys Teaching,Powys,Other - Community,SY18 6HF,No,52.45252,-3.53965,Community / day hospital
+Machynlleth Community Hospital (Bro Ddyfi),Powys Teaching,Powys,Other - Community,SY20 8AD,No,52.59176,-3.84576,Community / day hospital
+Montgomery County Infirmary,Powys Teaching,Powys,Other - Community,SY16 2DW,No,52.5211,-3.31425,Community / day hospital
+Morriston Hospital,Swansea Bay,Swansea,Major A&E Unit,SA6 6NL,Yes,51.68466,-3.93527,Major A&E
+Neath Port Talbot Hospital,Swansea Bay,Neath Port Talbot,Minor Injuries Unit,SA12 7BX,No,51.59922,-3.80037,Minor injuries unit
+Gorseinon Hospital,Swansea Bay,Swansea,Other - Community,SA4 4UU,No,51.67212,-4.04802,Community / day hospital
+Cimla Hospital,Swansea Bay,Neath Port Talbot,Other - Community Hospital: Elderly Mental Infirm,SA11 3SU,No,51.64907,-3.78774,Mental health
+Gellinudd Hospital,Swansea Bay,Neath Port Talbot,Other - Community Hospital: Elderly Mental Infirm,SA8 3DX,No,51.72329,-3.83087,Mental health
+Singleton Hospital,Swansea Bay,Swansea,Other - Major acute,SA2 8QA,No,51.60994,-3.98515,Acute / specialist
+Llwyneryr Unit,Swansea Bay,Swansea,Other - Psychiatric: Learning disability,SA6 6AH,No,51.67017,-3.9334,Mental health
+"Local Primary Mental Health Support Services, Tonna Resource Centre",Swansea Bay,Neath Port Talbot,Other - Psychiatric: Mental Illness,SA11 3LX,No,51.68005,-3.76548,Mental health
+Tonna Hospital,Swansea Bay,Neath Port Talbot,Other - Psychiatric: Mental Illness,SA11 3LX,No,51.68005,-3.76548,Mental health
+Cefn Coed Hospital,Swansea Bay,Swansea,Other - Psychiatric: Mental Illness,SA2 0GH,No,51.62809,-3.98884,Mental health
+Garngoch Hospital,Swansea Bay,Swansea,Other - Psychiatric: Mental Illness,SA4 4LH,No,51.65871,-4.01113,Mental health
