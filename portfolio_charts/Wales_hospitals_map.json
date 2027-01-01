@@ -18,14 +18,14 @@
   "layer": [
     {
       "data": {
-        "url": "LAD_WLS_2026_05.json",
+        "url": "/portfolio_charts/LAD_WLS_2026_05.json",
         "format": {"type": "topojson", "feature": "geog"}
       },
       "mark": {"type": "geoshape", "fill": "#eceff1", "stroke": "white", "strokeWidth": 0.8}
     },
     {
       "data": {
-        "url": "hospitals_wales_nhs.csv"
+        "url": "/portfolio_charts/hospitals_wales_nhs.csv"
       },
       "mark": {"type": "circle", "size": 90, "opacity": 0.92, "stroke": "white", "strokeWidth": 0.8},
       "encoding": {
