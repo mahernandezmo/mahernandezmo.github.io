@@ -399,8 +399,13 @@ figure.fluid .vega-embed {
   overflow-wrap: anywhere;
 }
 
+/* Paragraph of the section (below the scraper chart box) and the notebook link below it */
+.task-note {
+  margin: 1.25rem 0 0;
+}
+
 .notebook-link {
-  margin: 0 0 0.5rem;
+  margin: 0.5rem 0 0;
 }
 
 /* ---------- Table of API elements (CC5) ---------- */
