@@ -4,7 +4,7 @@
   "width": 500,
   "height": 350,
   "data": {
-    "url": "top10_colombian_departments.csv",
+    "url": "portfolio_charts/top10_colombian_departments.csv",
     "format": {"type": "csv"}
   },
   "view": {"stroke": null},
