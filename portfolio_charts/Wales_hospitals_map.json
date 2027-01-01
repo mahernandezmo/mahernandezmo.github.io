@@ -1,6 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "background": "white",
+  "padding": {"left": 5, "top": 5, "bottom": 5, "right": 170},
   "title": {
     "text": "NHS hospitals in Wales",
     "subtitle": "Source: Welsh Government, Data Map Wales (Hospitals, March 2021), OGL; boundaries: ONS",
@@ -38,7 +39,12 @@
             "domain": ["Major A&E", "Minor injuries unit", "Acute / specialist", "Community / day hospital", "Mental health"],
             "range": ["#d1495b", "#edae49", "#00798c", "#66a182", "#6a4c93"]
           },
-          "legend": {"title": "Type of hospital"}
+          "legend": {
+            "title": "Type of hospital",
+            "orient": "none",
+            "legendX": 315,
+            "legendY": 150
+          }
         },
         "tooltip": [
           {"field": "name", "title": "Hospital"},
