@@ -167,7 +167,6 @@
     <section>
       <div class="chart-description">
         <h2>CC5. Accessing data </h2>
-  
       </div>
 
       <!-- The two tasks are stacked (full width) because they include text below the chart -->
@@ -244,19 +243,20 @@
         <div class="chart-card">
           <h3>5.2. Scraper task</h3>
 
-          <!-- 1. Link to the Google Colab notebook (make sure it is publicly accessible!). EDIT the href -->
-          <p class="notebook-link">
-            <a class="inline-link" href="https://colab.research.google.com/drive/1RVa6llUhBgyjDSjuif-hbCYYmZ0BTIFx#scrollTo=jVi0coW75Sy7">Open the Google Colab notebook &rarr;</a>
-          </p>
-
-          <!-- 2. Chart built with the scraped data: put its spec in #Location10 -->
+          <!-- Chart built with the scraped data: put its spec in #Location10 -->
           <figure id="Location10"></figure>
 
-          <!-- 3. COMMENT (max 25 words): the data source, challenges, etc. EDIT the text inside the <p> -->
-          <div class="policy-comment">
-            <h3>Comment</h3>
-            <p>Comment.</p>
-          </div>
+          <!-- Description and notebook link, below the chart. EDIT each <dd> -->
+          <dl class="api-details">
+            <dt>Description</dt>
+            <dd>Write your explanation here.</dd>
+
+            <dt>Google Colab notebook</dt>
+            <dd>
+              <!-- Make sure the notebook is publicly accessible! -->
+              <a class="inline-link" href="https://colab.research.google.com/drive/1RVa6llUhBgyjDSjuif-hbCYYmZ0BTIFx#scrollTo=jVi0coW75Sy7">Open the notebook &rarr;</a>
+            </dd>
+          </dl>
         </div>
 
       </div>
@@ -437,13 +437,13 @@
     let figure_9_spec = "Agriculture_share.json";
     embedResponsive('#Location9', figure_9_spec);
 
-   let figure_10_spec = "colombia_population.json";
+    let figure_10_spec = "colombia_population.json";
     embedResponsive('#Location10', figure_10_spec);
 
     // Charts still to add. Each id appears only once on the page:
     // CC3  -> #Location5 and #Location6
     // CC4  -> #Location7 and #Location8
-    // CC5  -> #Location9 (API chart, done) and #Location10 (scraper chart)
+    // CC5  -> #Location9 (API chart, done) and #Location10 (scraper chart, done)
     // CC6  -> #Location11
     // CC7  -> #Location12 and #Location13
     // CC8  -> #Location14 and #Location15
