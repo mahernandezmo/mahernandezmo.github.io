@@ -10,28 +10,28 @@
 <body>
 <header>
   <h1>UK Devolution Dashboard</h1>
-  <p>Six time series for the same indicator across six devolved / sub-regional areas.</p>
+  <p>Female ILO unemployment rate (%, seasonally adjusted) across six UK nations and regions.</p>
   <p>Data analysis: <a href="https://colab.research.google.com/drive/1rFryHrS5U0izUFRnDeu7MB8SQt_j-ESV" target="_blank">Google Colab notebook</a></p>
 </header>
 
 <div class="grid" id="dashboard"></div>
 
 <script>
-// ---- CONFIGURA ESTO ----
-// Base de tus archivos "raw" en GitHub
+// ---- CONFIGURE THIS ----
+// Base URL of your "raw" files on GitHub
 const BASE = "https://raw.githubusercontent.com/mahernandezmo/mahernandezmo.github.io/refs/heads/main/data/";
 
-// Una entrada por gráfico (el nombre del archivo coincide con el que guarda el notebook)
+// One entry per chart (file names match the ones saved by the notebook)
 const charts = [
-  { file: "series1.json", title: "Region 1 – Indicator", color: "#1f77b4" },
-  { file: "series2.json", title: "Region 2 – Indicator", color: "#ff7f0e" },
-  { file: "series3.json", title: "Region 3 – Indicator", color: "#2ca02c" },
-  { file: "series4.json", title: "Region 4 – Indicator", color: "#d62728" },
-  { file: "series5.json", title: "Region 5 – Indicator", color: "#9467bd" },
-  { file: "series6.json", title: "Region 6 – Indicator", color: "#8c564b" }
+  { file: "series1.json", color: "#1f77b4" },
+  { file: "series2.json", color: "#ff7f0e" },
+  { file: "series3.json", color: "#2ca02c" },
+  { file: "series4.json", color: "#d62728" },
+  { file: "series5.json", color: "#9467bd" },
+  { file: "series6.json", color: "#8c564b" }
 ];
 
-// Las series de la ONS vienen en "months", "quarters" o "years"
+// ONS series come as "months", "quarters" or "years"
 function extractPoints(json) {
   const arr = json.months?.length ? json.months
             : json.quarters?.length ? json.quarters
@@ -42,29 +42,31 @@ function extractPoints(json) {
   };
 }
 
-// ---- BUCLE: la función de incrustar se escribe UNA vez y se ejecuta 6 veces ----
+// ---- LOOP: the embed code is written ONCE and runs six times ----
 const dashboard = document.getElementById("dashboard");
 
 for (let i = 0; i < charts.length; i++) {
   const cfg = charts[i];
 
-  // crear la tarjeta y el canvas de este gráfico
+  // create the card and canvas for this chart
   const card = document.createElement("div");
   card.className = "card";
-  card.innerHTML = `<h3>${cfg.title}</h3><canvas id="chart${i}"></canvas>`;
+  card.innerHTML = `<h3 id="title${i}">Loading…</h3><canvas id="chart${i}"></canvas>`;
   dashboard.appendChild(card);
 
-  // cargar los datos y dibujar
+  // load the data and draw the chart
   fetch(BASE + cfg.file)
     .then(r => r.json())
     .then(json => {
       const { labels, values } = extractPoints(json);
+      const title = json.description.title;   // the title comes from the JSON itself
+      document.getElementById("title" + i).textContent = title;
       new Chart(document.getElementById("chart" + i), {
         type: "line",
         data: {
           labels: labels,
           datasets: [{
-            label: cfg.title,
+            label: title,
             data: values,
             borderColor: cfg.color,
             backgroundColor: cfg.color,
@@ -80,7 +82,7 @@ for (let i = 0; i < charts.length; i++) {
       });
     })
     .catch(err => {
-      card.innerHTML += `<p style="color:red">Error loading ${cfg.file}</p>`;
+      card.insertAdjacentHTML('beforeend', `<p style="color:red">Error loading ${cfg.file}</p>`);
       console.error(err);
     });
 }
