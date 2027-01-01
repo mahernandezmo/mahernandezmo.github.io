@@ -229,7 +229,9 @@
             </dd>
 
             <dt>Data returned</dt>
-            <dd>Write what comes back: is it JSON? Is it in clean (tidy) format? What does each field mean?</dd>
+            <dd>
+              The data is returned in JSON format and is structured as an array with two elements: a metadata object and an array of data records, with one object per country and year. The data is mostly tidy and in long format, meaning that each row is one observation and there is a single <code>value</code> column, which follows tidy-data principles. However, it must be cleaned before plotting: missing values have to be filtered out, the metadata that is mixed in has to be discarded, and the date has to be converted from a string to a proper date.
+            </dd>
 
             <dt>Full final URL used in the chart</dt>
             <dd><code>https://api.worldbank.org/v2/country/COL;ARG/indicator/NV.AGR.TOTL.ZS?format=json&amp;per_page=1000</code></dd>
