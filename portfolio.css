@@ -508,3 +508,8 @@ figure.fluid .vega-embed {
   font-size: 0.9em;
   overflow-wrap: anywhere;
 }
+
+/* A paragraph that starts a description item sits right under its label */
+.api-details dd > p:first-child {
+  margin-top: 0;
+}
