@@ -70,7 +70,7 @@
           { "line": 2, "text": "Source: DANE; Ministerio del Trabajo (decrees); own calculations." }
         ]
       },
-      "mark": { "type": "text", "align": "right", "baseline": "middle", "fontSize": 10, "color": "#4b5573" },
+      "mark": { "type": "text", "align": "right", "baseline": "middle", "fontSize": 12, "color": "#4b5573" },
       "encoding": {
         "y": { "field": "line", "type": "ordinal", "axis": null },
         "x": { "value": 600 },
@@ -86,10 +86,12 @@
       "gridColor": "#dfe3eb",
       "gridWidth": 0.7,
       "gridDash": [3, 3],
-      "labelFontSize": 12,
+      "labelFontSize": 14,
       "labelColor": "#4b5573",
       "domainColor": "#c9cedb",
       "tickColor": "#c9cedb"
-    }
+    },
+    "title": { "fontSize": 17 },
+    "legend": { "labelFontSize": 13, "symbolSize": 110, "symbolStrokeWidth": 3 }
   }
 }
