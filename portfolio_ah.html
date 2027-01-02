@@ -107,6 +107,8 @@
     <section>
       <div class="chart-description">
         <h2>CC3. Policy debate </h2>
+        <!-- DEBATE TITLE: the subtitle of the section. EDIT the text -->
+        <p class="debate-title">Should Colombia’s minimum wage keep rising?</p>
         <p>
           Produce two charts that support or refute a topic of policy debate.
         </p>
@@ -114,7 +116,6 @@
 
       <!-- POLICY TOPIC (max 25 words). EDIT the text inside the <p> -->
       <div class="policy-topic">
-        <h3>Policy topic</h3>
         <p>Colombia’s real minimum wage has risen sharply since 2022, far faster than productivity. Should it keep rising, given high informality among less-educated workers?</p>
       </div>
 
@@ -135,7 +136,6 @@
 
       <!-- COMMENT on both charts (max 25 words). EDIT the text inside the <p> -->
       <div class="policy-comment">
-        <h3>Comment</h3>
         <p>Informality fell 14% for post-secondary workers but only 4% for those up to upper secondary (2021–2025), consistent with minimum-wage pressure on less-educated workers.</p>
       </div>
     </section>
@@ -378,6 +378,10 @@
     // Option { onlyShrink: true }: use it for charts whose legend sits in a fixed position (like the map).
     // Those charts keep their own size and are only redrawn when the box is narrower than the chart.
     //
+    // Stacked charts (vconcat, like the two charts of CC3): each view has its own fixed width, so the normal
+    // resize does not work for them. When the box is narrower than the charts, the width of every view is
+    // reduced to a number that fits the box. The chart files are not changed.
+    //
     // Option { centerPlot: true }: use it when the chart reserves empty space on one side (for a legend).
     // The whole chart is centered in its box, so the map itself looks shifted; this moves the map to the middle.
     const responsiveCharts = [];
@@ -399,6 +403,21 @@
       const isPhone = window.innerWidth < 600;
       const simple = !['hconcat', 'vconcat', 'concat', 'facet', 'repeat'].some(key => key in spec);
       const naturalWidth = typeof spec.width === 'number' ? spec.width : 0;
+
+      // Stacked charts (vconcat): give every view a width that fits the box
+      if (Array.isArray(spec.vconcat)) {
+        // Measure the real box: an empty figure is hidden by CSS (width 0), so show it while measuring
+        figure.style.display = 'block';
+        const boxWidth = figure.clientWidth;
+        figure.style.display = '';
+
+        const widest = Math.max(0, ...spec.vconcat.map(view => (typeof view.width === 'number' ? view.width : 0)));
+        const extras = isPhone ? 70 : 140;   // axes, margins and the "..." menu around the plot
+        if (widest > 0 && boxWidth > 0 && boxWidth < widest + extras) {
+          const newWidth = Math.max(120, boxWidth - extras);
+          spec.vconcat.forEach(view => { if (typeof view.width === 'number') view.width = newWidth; });
+        }
+      }
 
       let fluid;
       if (entry.options.onlyShrink) {
@@ -473,13 +492,13 @@
     let figure_4_spec = "portfolio_charts/US_imports.json";
     embedResponsive('#Location4', figure_4_spec);
 
-    let figure_5_spec = "portfolio_charts/col__rmw_prod.json";
+    // CC3: each chart needs its own variable name and its own Location id
+    let figure_5_spec = "portfolio_charts/col_rmw_prod.json";
     embedResponsive('#Location5', figure_5_spec);
 
     let figure_6_spec = "portfolio_charts/col_informality.json";
     embedResponsive('#Location6', figure_6_spec);
-   
-  
+
     let figure_9_spec = "portfolio_charts/Agriculture_share.json";
     embedResponsive('#Location9', figure_9_spec);
 
@@ -492,8 +511,6 @@
 
     let figure_12_spec = "portfolio_charts/Life_exp_Wales.json";
     embedResponsive('#Location12', figure_12_spec, { onlyShrink: true });
-
-
 
   </script>
 
